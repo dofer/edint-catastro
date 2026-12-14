@@ -1,0 +1,101 @@
+<h2 id="desc" class="list">Catastro Español: Descripci&oacute;n <span class="backlink"> volver a <a href="#toc">&iacute;ndice</a></span></h2>
+ <div style="padding: 25px; background-color: white; width: 100%; box-sizing: border-box; overflow: hidden;">
+     <a href="images/diagram.png" target="_blank" style="display: block;">
+         <img src="images/diagram.png" style="width: 100%; height: auto; display: block;"/>
+     </a>
+ </div>
+
+ <p>Como se muestra en la Figura 1, hay tres conceptos principales en la ontolog&iacute;a: <a href="#CadastralParcel">Parcela Catastral</a>, <a href="#CadastralProperty">Inmueble Catastral</a> y <a href="#CadastralConstruction">Construcci&oacute;n Catastral</a>, que forman una relaci&oacute;n jer&aacute;rquica.</p>
+
+ <p>La clase <a href="#CadastralParcel">Parcela Catastral</a> representa la unidad b&aacute;sica de divisi&oacute;n territorial en el Catastro Espa&ntilde;ol. Es una porci&oacute;n de terreno delimitada geogr&aacute;ficamente que puede contener uno o m&aacute;s inmuebles catastrales. Hereda de <a href="http://www.opengis.net/ont/geosparql#Feature" target="_blank">GeoSPARQL Feature</a>, lo que le proporciona capacidades geoespaciales. Cada parcela tiene una <a href="#hasParcelReference">referencia de parcela</a> obligatoria (c&oacute;digo alfanum&eacute;rico de 7 caracteres, ej. <code>8942103VK</code>), una <a href="#hasAddress">direcci&oacute;n</a> a trav&eacute;s del vocabulario callejero, y una <a href="#hasClass">clasificaci&oacute;n</a> (urbano/r&uacute;stico) definida en el vocabulario SKOS externo de <a href="http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/clase" target="_blank">clase de suelo</a>.</p>
+
+ <p>La clase <a href="#CadastralProperty">Inmueble Catastral</a> representa una unidad inmobiliaria inscrita en el Catastro (ej. un piso, local o cualquier unidad de uso independiente dentro de una parcela). Puede contener una o m&aacute;s <a href="#CadastralConstruction">Construcciones Catastrales</a>. Tambi&eacute;n hereda de GeoSPARQL Feature y tiene una <a href="#hasPropertyReference">referencia de inmueble</a> obligatoria (ej. <code>0001UO</code>). Adicionalmente, se caracteriza por su <a href="#participation">porcentaje de participaci&oacute;n</a> en elementos comunes, una <a href="#hasAddress">direcci&oacute;n</a>, un <a href="#hasUse">uso principal</a> del vocabulario SKOS de <a href="http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/uso" target="_blank">usos</a>, y si est&aacute; sujeto a <a href="#hasHorizontalDivision">divisi&oacute;n horizontal</a>.</p>
+
+ <p>La clase <a href="#CadastralConstruction">Construcci&oacute;n Catastral</a> representa un edificio o unidad constructiva registrada sobre un inmueble catastral. Incluye datos de superficie, uso, caracter&iacute;sticas constructivas y reformas. Hereda de GeoSPARQL Feature y est&aacute; ubicada sobre un &uacute;nico inmueble catastral. Se describe con propiedades como su <a href="#constructionYear">a&ntilde;o de construcci&oacute;n</a>, <a href="#hasUse">uso principal</a>, <a href="#floor">planta</a>, <a href="#staircase">escalera</a>, <a href="#door">puerta</a> y <a href="#supportPercentage">porcentaje de soporte</a>. Adem&aacute;s, puede haber sufrido una o m&aacute;s <a href="#hasRenovation">reformas</a>, modeladas mediante la clase <a href="#Renovation">Reforma</a>.</p>
+
+ <p>Las clases <a href="#ParcelReference">Referencia de Parcela</a> y <a href="#PropertyReference">Referencia de Inmueble</a> son subclases concretas de la clase abstracta <a href="#CadastralReference">Referencia Catastral</a>. Una <a href="#ParcelReference">Referencia de Parcela</a> contiene el c&oacute;digo alfanum&eacute;rico de 7 caracteres (ej. <code>8942103VK</code>), mientras que una <a href="#PropertyReference">Referencia de Inmueble</a> combina la referencia de parcela con un identificador de inmueble y d&iacute;gito de control (ej. <code>TF8006N0001HZ</code>), seg&uacute;n el formato oficial del <a href="https://www.sedecatastro.gob.es" target="_blank">Catastro</a>.</p>
+
+ <p>La clase <a href="#Renovation">Reforma</a> modela eventos de reforma de una construcci&oacute;n, incluyendo la <a href="#renovationDate">fecha</a> y el <a href="#renovationType">tipo</a> de reforma. Estas se vinculan a una <a href="#CadastralConstruction">Construcci&oacute;n Catastral</a> mediante la relaci&oacute;n <a href="#hasRenovation">tiene reforma</a>.</p>
+
+ <p>A continuaci&oacute;n mostramos un ejemplo simplificado en RDF, usando la notaci&oacute;n RDF Turtle y basado en el ejemplo real de <a href="https://www.sedecatastro.gob.es" target="_blank">sedecatastro.gob.es</a> (referencia <code>8942103VK2793</code>, Calle Badajoz 348, Pozuelo de Alarc&oacute;n), que muestra la relaci&oacute;n jer&aacute;rquica entre <a href="#CadastralParcel">Parcela Catastral</a> &rarr; <a href="#CadastralProperty">Inmueble Catastral</a> &rarr; <a href="#CadastralConstruction">Construcci&oacute;n Catastral</a>.</p>
+
+ <pre>
+     <textarea style="resize:none" readonly id="code1" name="code" rows="35" cols="150">
+ @prefix ex: &lt;https://edint.github.io/edint-ontologia-inmuebles/examples#&gt; .
+ @prefix edintcat: &lt;https://edint.es/def/catastro#&gt; .
+ @prefix callejero: &lt;http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero#&gt; .
+ @prefix edintkos-clase: &lt;https://edint.es/kos/clase/&gt; .
+ @prefix edintkos-uso: &lt;https://edint.es/kos/uso/&gt; .
+ @prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+ @prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+
+ # ---------------------------------------------------------------------------
+ # PARCELA CATASTRAL
+ # ---------------------------------------------------------------------------
+
+ ex:Parcela_8942103VK2793
+     a edintcat:CadastralParcel ;
+     rdfs:label "Parcela 8942103VK2793"@es ;
+     edintcat:hasParcelReference ex:Ref_Parcela ;
+     edintcat:hasCadastralProperty ex:Inmueble_0001UO ;
+     edintcat:hasClass edintkos-clase:Urban .
+
+ ex:Ref_Parcela
+     a edintcat:ParcelReference ;
+     edintcat:parcelReference "8942103VK2793" .
+
+ # ---------------------------------------------------------------------------
+ # INMUEBLE CATASTRAL
+ # ---------------------------------------------------------------------------
+
+ ex:Inmueble_0001UO
+     a edintcat:CadastralProperty ;
+     rdfs:label "Inmueble 0001UO"@es ;
+     edintcat:hasPropertyReference ex:Ref_Inmueble ;
+     edintcat:onCadastralParcel ex:Parcela_8942103VK2793 ;
+     edintcat:participation "100.00"^^xsd:decimal ;
+     edintcat:hasUse edintkos-uso:Cultural ;
+     edintcat:hasClass edintkos-clase:Urban ;
+     edintcat:hasAddress ex:Portal_348B ;
+     edintcat:hasCadastralConstruction ex:Construccion_3_n2_01 .
+
+ ex:Ref_Inmueble
+     a edintcat:PropertyReference ;
+     edintcat:parcelReference "8942103VK2793" ;
+     edintcat:propertyReference "0001UO" .
+
+ # ---------------------------------------------------------------------------
+ # CONSTRUCCI&Oacute;N CATASTRAL
+ # ---------------------------------------------------------------------------
+
+ ex:Construccion_3_n2_01
+     a edintcat:CadastralConstruction ;
+     rdfs:label "ALMACEN 3/-2/01"@es ;
+     edintcat:constructionYear "2012"^^xsd:gYear ;
+     edintcat:hasUse edintkos-uso:StorageParking ;
+     edintcat:onCadastralProperty ex:Inmueble_0001UO ;
+     edintcat:staircase "3" ;
+     edintcat:floor "-2" ;
+     edintcat:door "01" .
+
+ # ---------------------------------------------------------------------------
+ # DIRECCI&Oacute;N (vocabulario callejero)
+ # ---------------------------------------------------------------------------
+
+ ex:Portal_348B
+     a callejero:Portal ;
+     callejero:numero "348" ;
+     callejero:codigoPostal "28223" ;
+     callejero:municipio "POZUELO DE ALARCON" ;
+     callejero:provincia "MADRID" .
+
+     </textarea>
+ </pre>
+
+ <script>
+     var editor1 = CodeMirror.fromTextArea(document.getElementById("code1"), {
+         mode: "text/turtle",
+         matchBrackets: true
+     });
+
+ </script>

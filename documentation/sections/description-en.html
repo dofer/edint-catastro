@@ -1,0 +1,101 @@
+<h2 id="desc" class="list">Spanish Cadastre: Description <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+ <div style="padding: 25px; background-color: white; width: 100%; box-sizing: border-box; overflow: hidden;">
+     <a href="images/diagram.png" target="_blank" style="display: block;">
+         <img src="images/diagram.png" style="width: 100%; height: auto; display: block;"/>
+     </a>
+ </div>
+
+ <p>As shown in Figure 1, there are three main concepts in the ontology: <a href="#CadastralParcel">Cadastral Parcel</a>, <a href="#CadastralProperty">Cadastral Property</a> and <a href="#CadastralConstruction">Cadastral Construction</a>, which form a hierarchical relationship.</p>
+
+ <p>The class <a href="#CadastralParcel">Cadastral Parcel</a> represents the basic territorial division unit in the Spanish Cadastre. It is a geographically delimited piece of land that may contain one or more cadastral properties. It inherits from <a href="http://www.opengis.net/ont/geosparql#Feature" target="_blank">GeoSPARQL Feature</a>, providing geospatial capabilities. Each parcel has a mandatory <a href="#hasParcelReference">parcel reference</a> (7-character alphanumeric code, e.g. <code>8942103VK</code>), an <a href="#hasAddress">address</a> via the callejero vocabulary, and a <a href="#hasClass">classification</a> (urban/rural) defined in the external SKOS vocabulary of <a href="http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/clase" target="_blank">land classification</a>.</p>
+
+ <p>The class <a href="#CadastralProperty">Cadastral Property</a> represents a real estate unit registered in the Cadastre (e.g. a flat, premises, or any independent use unit within a parcel). It may contain one or more <a href="#CadastralConstruction">Cadastral Constructions</a>. It also inherits from GeoSPARQL Feature and has a mandatory <a href="#hasPropertyReference">property reference</a> (e.g. <code>0001UO</code>). Additional properties include its <a href="#participation">participation percentage</a> in common elements, an <a href="#hasAddress">address</a>, a <a href="#hasUse">primary use</a> from the SKOS vocabulary of <a href="http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/uso" target="_blank">uses</a>, and whether it is subject to <a href="#hasHorizontalDivision">horizontal division</a>.</p>
+
+ <p>The class <a href="#CadastralConstruction">Cadastral Construction</a> represents a building or construction unit registered on a cadastral property. It includes data on area, use, construction characteristics, and renovations. It inherits from GeoSPARQL Feature and is located on exactly one cadastral property. Properties include its <a href="#constructionYear">construction year</a>, <a href="#hasUse">primary use</a>, <a href="#floor">floor</a>, <a href="#staircase">staircase</a>, <a href="#door">door</a>, and <a href="#supportPercentage">support percentage</a>. It may also have undergone one or more <a href="#hasRenovation">renovations</a>, modelled by the <a href="#Renovation">Renovation</a> class.</p>
+
+ <p>The classes <a href="#ParcelReference">Parcel Reference</a> and <a href="#PropertyReference">Property Reference</a> are concrete sub-classes of the abstract <a href="#CadastralReference">Cadastral Reference</a> class. A <a href="#ParcelReference">Parcel Reference</a> holds the 7-character alphanumeric code (e.g. <code>8942103VK</code>), while a <a href="#PropertyReference">Property Reference</a> combines the parcel reference with a property identifier and check digit (e.g. <code>TF8006N0001HZ</code>), following the official format of the <a href="https://www.sedecatastro.gob.es" target="_blank">Catastro</a>.</p>
+
+ <p>The class <a href="#Renovation">Renovation</a> models renovation events for a construction, including the <a href="#renovationDate">date</a> and <a href="#renovationType">type</a> of renovation. These are linked to a <a href="#CadastralConstruction">Cadastral Construction</a> via the <a href="#hasRenovation">has renovation</a> relationship.</p>
+
+ <p>Below we show a simplified RDF example in Turtle notation, based on the real example from <a href="https://www.sedecatastro.gob.es" target="_blank">sedecatastro.gob.es</a> (reference <code>8942103VK2793</code>, Calle Badajoz 348, Pozuelo de Alarc&oacute;n), showing the hierarchical relationship between <a href="#CadastralParcel">Cadastral Parcel</a> &rarr; <a href="#CadastralProperty">Cadastral Property</a> &rarr; <a href="#CadastralConstruction">Cadastral Construction</a>.</p>
+
+ <pre>
+     <textarea style="resize:none" readonly id="code1" name="code" rows="35" cols="150">
+ @prefix ex: &lt;https://edint.github.io/edint-ontologia-inmuebles/examples#&gt; .
+ @prefix edintcat: &lt;https://edint.es/def/catastro#&gt; .
+ @prefix callejero: &lt;http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero#&gt; .
+ @prefix edintkos-clase: &lt;https://edint.es/kos/clase/&gt; .
+ @prefix edintkos-uso: &lt;https://edint.es/kos/uso/&gt; .
+ @prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+ @prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+
+ # ---------------------------------------------------------------------------
+ # CADASTRAL PARCEL
+ # ---------------------------------------------------------------------------
+
+ ex:Parcel_8942103VK2793
+     a edintcat:CadastralParcel ;
+     rdfs:label "Parcel 8942103VK2793"@en ;
+     edintcat:hasParcelReference ex:Ref_Parcel ;
+     edintcat:hasCadastralProperty ex:Property_0001UO ;
+     edintcat:hasClass edintkos-clase:Urban .
+
+ ex:Ref_Parcel
+     a edintcat:ParcelReference ;
+     edintcat:parcelReference "8942103VK2793" .
+
+ # ---------------------------------------------------------------------------
+ # CADASTRAL PROPERTY
+ # ---------------------------------------------------------------------------
+
+ ex:Property_0001UO
+     a edintcat:CadastralProperty ;
+     rdfs:label "Cadastral Property 0001UO"@en ;
+     edintcat:hasPropertyReference ex:Ref_Property ;
+     edintcat:onCadastralParcel ex:Parcel_8942103VK2793 ;
+     edintcat:participation "100.00"^^xsd:decimal ;
+     edintcat:hasUse edintkos-uso:Cultural ;
+     edintcat:hasClass edintkos-clase:Urban ;
+     edintcat:hasAddress ex:Portal_348B ;
+     edintcat:hasCadastralConstruction ex:Construction_3_n2_01 .
+
+ ex:Ref_Property
+     a edintcat:PropertyReference ;
+     edintcat:parcelReference "8942103VK2793" ;
+     edintcat:propertyReference "0001UO" .
+
+ # ---------------------------------------------------------------------------
+ # CADASTRAL CONSTRUCTION
+ # ---------------------------------------------------------------------------
+
+ ex:Construction_3_n2_01
+     a edintcat:CadastralConstruction ;
+     rdfs:label "STORAGE 3/-2/01"@en ;
+     edintcat:constructionYear "2012"^^xsd:gYear ;
+     edintcat:hasUse edintkos-uso:StorageParking ;
+     edintcat:onCadastralProperty ex:Property_0001UO ;
+     edintcat:staircase "3" ;
+     edintcat:floor "-2" ;
+     edintcat:door "01" .
+
+ # ---------------------------------------------------------------------------
+ # ADDRESS (callejero vocabulary)
+ # ---------------------------------------------------------------------------
+
+ ex:Portal_348B
+     a callejero:Portal ;
+     callejero:number "348" ;
+     callejero:postalCode "28223" ;
+     callejero:municipality "POZUELO DE ALARCON" ;
+     callejero:province "MADRID" .
+
+     </textarea>
+ </pre>
+
+ <script>
+     var editor1 = CodeMirror.fromTextArea(document.getElementById("code1"), {
+         mode: "text/turtle",
+         matchBrackets: true
+     });
+
+ </script>

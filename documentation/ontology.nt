@@ -1,0 +1,612 @@
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <http://www.w3.org/2002/07/owl#versionIRI> <https://edint.es/def/catastro/0.2.1> .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <http://www.w3.org/2002/07/owl#imports> <http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <http://www.w3.org/2002/07/owl#imports> <http://www.opengis.net/ont/geosparql> .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <http://purl.org/dc/terms/abstract> "Ontología para modelar las entidades del Catastro Español, centrada en Parcelas, Inmuebles y Construcciones. Reutiliza GeoSPARQL, conceptos INSPIRE y el vocabulario de callejero español."@en .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <http://purl.org/dc/terms/abstract> "Ontología para modelar las entidades del Catastro Español, centrada en Parcelas, Inmuebles y Construcciones. Reutiliza GeoSPARQL, conceptos INSPIRE y el vocabulario de callejero español."@es .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <http://purl.org/dc/terms/bibliographicCitation> "EDINT Spanish Cadastre Ontology. EDINT. Revision: v0.2.1."@en .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <http://purl.org/dc/terms/bibliographicCitation> "Ontología EDINT del Catastro Español. EDINT. Revisión: v0.2.1."@es .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <http://purl.org/dc/terms/created> "2026-04-09"^^<http://www.w3.org/2001/XMLSchema#date> .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <http://purl.org/dc/terms/creator> _:genid1 .
+_:genid1 <https://schema.org/affiliation> <https://oeg.fi.upm.es/> .
+_:genid1 <http://xmlns.com/foaf/0.1/name> "Edna Ruckhaus" .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <http://purl.org/dc/terms/creator> _:genid2 .
+_:genid2 <https://schema.org/affiliation> <https://oeg.fi.upm.es/> .
+_:genid2 <http://xmlns.com/foaf/0.1/name> "Oscar Corcho" .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <http://purl.org/dc/terms/creator> _:genid3 .
+_:genid3 <https://schema.org/affiliation> <https://oeg.fi.upm.es/> .
+_:genid3 <http://xmlns.com/foaf/0.1/name> "Maria del Socorro Bernardos" .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <http://purl.org/dc/terms/creator> _:genid4 .
+_:genid4 <https://schema.org/affiliation> <https://oeg.fi.upm.es/> .
+_:genid4 <http://xmlns.com/foaf/0.1/name> "Lucía Sánchez" .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <http://purl.org/dc/terms/creator> _:genid5 .
+_:genid5 <https://schema.org/affiliation> <https://oeg.fi.upm.es/> .
+_:genid5 <http://xmlns.com/foaf/0.1/name> "Daniel Doña" .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <http://purl.org/dc/terms/description> "Ontology for modeling Spanish Cadastre entities, focused on Parcels, Properties and Buildings. Reuses GeoSPARQL, INSPIRE concepts, and the Spanish street catalog (callejero) vocabulary."@en .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <http://purl.org/dc/terms/description> "Ontología para modelar las entidades del Catastro Español, centrada en Parcelas, Inmuebles y Construcciones. Reutiliza GeoSPARQL, conceptos INSPIRE y el vocabulario de callejero español."@es .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <http://purl.org/dc/terms/issued> "2026-09-17"^^<http://www.w3.org/2001/XMLSchema#date> .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <http://purl.org/dc/terms/modified> "2026-09-17"^^<http://www.w3.org/2001/XMLSchema#date> .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <http://purl.org/dc/terms/publisher> _:genid6 .
+_:genid6 <https://schema.org/affiliation> "Federación Española de Municipios y Provincias" .
+_:genid6 <http://xmlns.com/foaf/0.1/name> "FEMP" .
+_:genid6 <http://xmlns.com/foaf/0.1/homepage> <https://www.femp.es/> .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <http://purl.org/dc/terms/title> "EDINT Spanish Cadastre Ontology"@en .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <http://purl.org/dc/terms/title> "Ontología EDINT del Catastro Español"@es .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <http://purl.org/vocab/vann/preferredNamespacePrefix> "edintcat" .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <http://purl.org/vocab/vann/preferredNamespaceUri> <https://edint.es/def/catastro#> .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <http://www.w3.org/2000/01/rdf-schema#comment> "Initial draft version focusing on core classes: CadastralParcel, CadastralProperty, and CadastralConstruction with their relationships and properties."@en .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <http://www.w3.org/2000/01/rdf-schema#comment> "Versión inicial centrada en las clases principales: ParcelaCatastral, Inmueble y Construcción con sus relaciones y propiedades."@es .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <http://www.w3.org/2000/01/rdf-schema#label> "Catastro Español"@es .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <http://www.w3.org/2000/01/rdf-schema#label> "Spanish Cadastre"@en .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <http://www.w3.org/2002/07/owl#priorVersion> <https://github.com/EDINT-Ontologia/edint-ontologia-catastro/releases/tag/v0.2.0> .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <http://www.w3.org/2002/07/owl#versionInfo> "0.2.1" .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <https://schema.org/codeRepository> <https://github.com/EDINT-Ontologia/edint-ontologia-catastro> .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <https://schema.org/creativeWorkStatus> "Ontology Specification"@en .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <https://schema.org/funding> "Espacio de Datos para las Infraestructuras Urbanas Inteligentes (EDINT)" .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <https://w3id.org/widoco/vocab#jsonldSerialization> "ontology.jsonld" .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <https://w3id.org/widoco/vocab#ntSerialization> "ontology.nt" .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <https://w3id.org/widoco/vocab#rdfxmlSerialization> "ontology.rdf" .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <https://w3id.org/widoco/vocab#turtleSerialization> "ontology.ttl" .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <https://w3id.org/widoco/vocab#vocabularyLabel> _:genid7 .
+_:genid7 <https://w3id.org/widoco/vocab#vocabularyIRI> <http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/direccion-postal> .
+_:genid7 <http://www.w3.org/2000/01/rdf-schema#label> "Postal Address (esdir)"@en .
+_:genid7 <http://www.w3.org/2000/01/rdf-schema#label> "Dirección Postal (esdir)"@es .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <https://w3id.org/widoco/vocab#vocabularyLabel> _:genid8 .
+_:genid8 <https://w3id.org/widoco/vocab#vocabularyIRI> <http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> .
+_:genid8 <http://www.w3.org/2000/01/rdf-schema#label> "Street catalogue (escjr)"@en .
+_:genid8 <http://www.w3.org/2000/01/rdf-schema#label> "Callejero (escjr)"@es .
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero> <https://w3id.org/widoco/vocab#vocabularyLabel> _:genid9 .
+_:genid9 <https://w3id.org/widoco/vocab#vocabularyIRI> <http://www.opengis.net/ont/geosparql> .
+_:genid9 <http://www.w3.org/2000/01/rdf-schema#label> "GeoSPARQL"@es .
+_:genid9 <http://www.w3.org/2000/01/rdf-schema#label> "GeoSPARQL"@en .
+# 
+# 
+# #################################################################
+# #
+# #    Annotation properties
+# #
+# #################################################################
+# 
+# 
+# http://purl.org/dc/terms/abstract
+<http://purl.org/dc/terms/abstract> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/bibliographicCitation
+<http://purl.org/dc/terms/bibliographicCitation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/created
+<http://purl.org/dc/terms/created> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/creator
+<http://purl.org/dc/terms/creator> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/description
+<http://purl.org/dc/terms/description> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/hasFormat
+<http://purl.org/dc/terms/hasFormat> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/issued
+<http://purl.org/dc/terms/issued> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/license
+<http://purl.org/dc/terms/license> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/modified
+<http://purl.org/dc/terms/modified> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/publisher
+<http://purl.org/dc/terms/publisher> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/title
+<http://purl.org/dc/terms/title> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/vocab/vann/preferredNamespacePrefix
+<http://purl.org/vocab/vann/preferredNamespacePrefix> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/vocab/vann/preferredNamespaceUri
+<http://purl.org/vocab/vann/preferredNamespaceUri> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://qudt.org/schema/qudt/unit
+<http://qudt.org/schema/qudt/unit> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://xmlns.com/foaf/0.1/homepage
+<http://xmlns.com/foaf/0.1/homepage> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://xmlns.com/foaf/0.1/name
+<http://xmlns.com/foaf/0.1/name> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# https://schema.org/affiliation
+<https://schema.org/affiliation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# https://schema.org/codeRepository
+<https://schema.org/codeRepository> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# https://schema.org/creativeWorkStatus
+<https://schema.org/creativeWorkStatus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# https://schema.org/funding
+<https://schema.org/funding> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# https://w3id.org/widoco/vocab#jsonldSerialization
+<https://w3id.org/widoco/vocab#jsonldSerialization> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# https://w3id.org/widoco/vocab#ntSerialization
+<https://w3id.org/widoco/vocab#ntSerialization> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# https://w3id.org/widoco/vocab#rdfxmlSerialization
+<https://w3id.org/widoco/vocab#rdfxmlSerialization> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# https://w3id.org/widoco/vocab#turtleSerialization
+<https://w3id.org/widoco/vocab#turtleSerialization> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# https://w3id.org/widoco/vocab#vocabularyIRI
+<https://w3id.org/widoco/vocab#vocabularyIRI> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# https://w3id.org/widoco/vocab#vocabularyLabel
+<https://w3id.org/widoco/vocab#vocabularyLabel> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Datatypes
+# #
+# #################################################################
+# 
+# 
+# http://www.w3.org/2001/XMLSchema#date
+<http://www.w3.org/2001/XMLSchema#date> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype> .
+# 
+# http://www.w3.org/2001/XMLSchema#gYear
+<http://www.w3.org/2001/XMLSchema#gYear> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype> .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Object Properties
+# #
+# #################################################################
+# 
+# 
+# http://schema.org/address
+<http://schema.org/address> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://schema.org/address> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid10 .
+_:genid10 <http://www.w3.org/2002/07/owl#unionOf> _:genid12 .
+_:genid12 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid11 .
+_:genid11 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid11 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://edint.es/def/catastro#CadastralProperty> .
+_:genid11 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid12 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://edint.es/def/catastro#CadastralParcel> .
+_:genid12 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid10 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://schema.org/address> <http://www.w3.org/2000/01/rdf-schema#range> <http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/direccion-postal#DireccionPostal> .
+<http://schema.org/address> <http://www.w3.org/2000/01/rdf-schema#comment> "Relación que vincula un inmueble o parcela catastral con su dirección postal. A través de esta relación, se puede obtener información de ubicación (municipio, provincia, código postal) de la DirecciónPostal enlazada."@es .
+<http://schema.org/address> <http://www.w3.org/2000/01/rdf-schema#comment> "Relationship linking a cadastral property or parcel to its postal address. Through this relationship, location information (municipality, province, postal code) can be obtained from the linked DireccionPostal."@en .
+<http://schema.org/address> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://schema.org> .
+<http://schema.org/address> <http://www.w3.org/2000/01/rdf-schema#label> "address"@en .
+<http://schema.org/address> <http://www.w3.org/2000/01/rdf-schema#label> "dirección"@es .
+# 
+# http://www.opengis.net/ont/geosparql#hasGeometry
+<http://www.opengis.net/ont/geosparql#hasGeometry> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+# 
+# http://www.w3.org/2004/02/skos/core#inScheme
+<http://www.w3.org/2004/02/skos/core#inScheme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+# 
+# https://edint.es/def/catastro#hasCadastralConstruction
+<https://edint.es/def/catastro#hasCadastralConstruction> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://edint.es/def/catastro#hasCadastralConstruction> <http://www.w3.org/2002/07/owl#inverseOf> <https://edint.es/def/catastro#onCadastralProperty> .
+<https://edint.es/def/catastro#hasCadastralConstruction> <http://www.w3.org/2000/01/rdf-schema#domain> <https://edint.es/def/catastro#CadastralProperty> .
+<https://edint.es/def/catastro#hasCadastralConstruction> <http://www.w3.org/2000/01/rdf-schema#range> <https://edint.es/def/catastro#CadastralConstruction> .
+<https://edint.es/def/catastro#hasCadastralConstruction> <http://www.w3.org/2000/01/rdf-schema#comment> "Relación que indica las unidades constructivas específicas (locales/partes) que conforman un inmueble catastral."@es .
+<https://edint.es/def/catastro#hasCadastralConstruction> <http://www.w3.org/2000/01/rdf-schema#comment> "Relationship indicating the specific constructive units (locales/parts) that make up a cadastral property."@en .
+<https://edint.es/def/catastro#hasCadastralConstruction> <http://www.w3.org/2000/01/rdf-schema#label> "has cadastral construction"@en .
+<https://edint.es/def/catastro#hasCadastralConstruction> <http://www.w3.org/2000/01/rdf-schema#label> "tiene construcción catastral"@es .
+# 
+# https://edint.es/def/catastro#hasCadastralProperty
+<https://edint.es/def/catastro#hasCadastralProperty> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://edint.es/def/catastro#hasCadastralProperty> <http://www.w3.org/2002/07/owl#inverseOf> <https://edint.es/def/catastro#onCadastralParcel> .
+<https://edint.es/def/catastro#hasCadastralProperty> <http://www.w3.org/2000/01/rdf-schema#domain> <https://edint.es/def/catastro#CadastralParcel> .
+<https://edint.es/def/catastro#hasCadastralProperty> <http://www.w3.org/2000/01/rdf-schema#range> <https://edint.es/def/catastro#CadastralProperty> .
+<https://edint.es/def/catastro#hasCadastralProperty> <http://www.w3.org/2000/01/rdf-schema#comment> "Relación que indica que una parcela catastral contiene uno o más inmuebles catastrales (ej. pisos en una división horizontal)."@es .
+<https://edint.es/def/catastro#hasCadastralProperty> <http://www.w3.org/2000/01/rdf-schema#comment> "Relationship indicating that a cadastral parcel contains one or more cadastral properties (e.g., flats in a horizontal division)."@en .
+<https://edint.es/def/catastro#hasCadastralProperty> <http://www.w3.org/2000/01/rdf-schema#label> "has cadastral property"@en .
+<https://edint.es/def/catastro#hasCadastralProperty> <http://www.w3.org/2000/01/rdf-schema#label> "tiene inmueble catastral"@es .
+# 
+# https://edint.es/def/catastro#hasCadastralReference
+<https://edint.es/def/catastro#hasCadastralReference> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://edint.es/def/catastro#hasCadastralReference> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid13 .
+_:genid13 <http://www.w3.org/2002/07/owl#unionOf> _:genid15 .
+_:genid15 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid14 .
+_:genid14 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid14 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://edint.es/def/catastro#CadastralProperty> .
+_:genid14 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid15 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://edint.es/def/catastro#CadastralParcel> .
+_:genid15 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid13 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://edint.es/def/catastro#hasCadastralReference> <http://www.w3.org/2000/01/rdf-schema#range> <https://edint.es/def/catastro#CadastralReference> .
+<https://edint.es/def/catastro#hasCadastralReference> <http://www.w3.org/2000/01/rdf-schema#comment> "Relación que relaciona una parcela catastral o una propiedad catastral con su referencia catastral."@es .
+<https://edint.es/def/catastro#hasCadastralReference> <http://www.w3.org/2000/01/rdf-schema#comment> "Relationship that relates a cadastral parcel or property with its cadastral reference."@en .
+<https://edint.es/def/catastro#hasCadastralReference> <http://www.w3.org/2000/01/rdf-schema#label> "has cadastral reference"@en .
+<https://edint.es/def/catastro#hasCadastralReference> <http://www.w3.org/2000/01/rdf-schema#label> "tiene referencia catastral"@es .
+# 
+# https://edint.es/def/catastro#hasClass
+<https://edint.es/def/catastro#hasClass> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://edint.es/def/catastro#hasClass> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid16 .
+_:genid16 <http://www.w3.org/2002/07/owl#unionOf> _:genid18 .
+_:genid18 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid17 .
+_:genid17 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid17 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://edint.es/def/catastro#CadastralProperty> .
+_:genid17 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid18 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://edint.es/def/catastro#CadastralParcel> .
+_:genid18 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid16 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://edint.es/def/catastro#hasClass> <http://www.w3.org/2000/01/rdf-schema#range> _:genid19 .
+_:genid19 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+_:genid19 <http://www.w3.org/2002/07/owl#intersectionOf> _:genid22 .
+_:genid22 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid20 .
+_:genid20 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid20 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:genid21 .
+_:genid21 <http://www.w3.org/2002/07/owl#hasValue> <http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/clase> .
+_:genid21 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2004/02/skos/core#inScheme> .
+_:genid21 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+_:genid20 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid22 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.w3.org/2004/02/skos/core#Concept> .
+_:genid22 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+<https://edint.es/def/catastro#hasClass> <http://www.w3.org/2000/01/rdf-schema#comment> "Relación que asigna una clasificación (urbano/rústico) a una parcela o inmueble. Los conceptos de clasificación se definen en el vocabulario SKOS externo en http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/clase."@es .
+<https://edint.es/def/catastro#hasClass> <http://www.w3.org/2000/01/rdf-schema#comment> "Relationship that assigns a classification (urban/rural) to a parcel or property. Classification concepts are defined in external SKOS vocabulary at http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/clase."@en .
+<https://edint.es/def/catastro#hasClass> <http://www.w3.org/2000/01/rdf-schema#label> "has class"@en .
+<https://edint.es/def/catastro#hasClass> <http://www.w3.org/2000/01/rdf-schema#label> "tiene clase"@es .
+# 
+# https://edint.es/def/catastro#hasParcelReference
+<https://edint.es/def/catastro#hasParcelReference> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://edint.es/def/catastro#hasParcelReference> <http://www.w3.org/2002/07/owl#inverseOf> <https://edint.es/def/catastro#parcelReferenceFor> .
+<https://edint.es/def/catastro#hasParcelReference> <http://www.w3.org/2000/01/rdf-schema#domain> <https://edint.es/def/catastro#CadastralParcel> .
+<https://edint.es/def/catastro#hasParcelReference> <http://www.w3.org/2000/01/rdf-schema#range> <https://edint.es/def/catastro#ParcelReference> .
+<https://edint.es/def/catastro#hasParcelReference> <http://www.w3.org/2000/01/rdf-schema#comment> "Relación que vincula una parcela catastral con su referencia de parcela."@es .
+<https://edint.es/def/catastro#hasParcelReference> <http://www.w3.org/2000/01/rdf-schema#comment> "Relationship linking a cadastral parcel to its parcel reference."@en .
+<https://edint.es/def/catastro#hasParcelReference> <http://www.w3.org/2000/01/rdf-schema#label> "has parcel reference"@en .
+<https://edint.es/def/catastro#hasParcelReference> <http://www.w3.org/2000/01/rdf-schema#label> "tiene referencia de parcela"@es .
+# 
+# https://edint.es/def/catastro#hasPropertyReference
+<https://edint.es/def/catastro#hasPropertyReference> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://edint.es/def/catastro#hasPropertyReference> <http://www.w3.org/2002/07/owl#inverseOf> <https://edint.es/def/catastro#propertyReferenceFor> .
+<https://edint.es/def/catastro#hasPropertyReference> <http://www.w3.org/2000/01/rdf-schema#domain> <https://edint.es/def/catastro#CadastralProperty> .
+<https://edint.es/def/catastro#hasPropertyReference> <http://www.w3.org/2000/01/rdf-schema#range> <https://edint.es/def/catastro#PropertyReference> .
+<https://edint.es/def/catastro#hasPropertyReference> <http://www.w3.org/2000/01/rdf-schema#comment> "Relación que vincula un inmueble catastral con su referencia de inmueble."@es .
+<https://edint.es/def/catastro#hasPropertyReference> <http://www.w3.org/2000/01/rdf-schema#comment> "Relationship linking a cadastral property to its property reference."@en .
+<https://edint.es/def/catastro#hasPropertyReference> <http://www.w3.org/2000/01/rdf-schema#label> "has property reference"@en .
+<https://edint.es/def/catastro#hasPropertyReference> <http://www.w3.org/2000/01/rdf-schema#label> "tiene referencia de inmueble"@es .
+# 
+# https://edint.es/def/catastro#hasRenovation
+<https://edint.es/def/catastro#hasRenovation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://edint.es/def/catastro#hasRenovation> <http://www.w3.org/2002/07/owl#inverseOf> <https://edint.es/def/catastro#renovationOf> .
+<https://edint.es/def/catastro#hasRenovation> <http://www.w3.org/2000/01/rdf-schema#domain> <https://edint.es/def/catastro#CadastralConstruction> .
+<https://edint.es/def/catastro#hasRenovation> <http://www.w3.org/2000/01/rdf-schema#range> <https://edint.es/def/catastro#Renovation> .
+<https://edint.es/def/catastro#hasRenovation> <http://www.w3.org/2000/01/rdf-schema#comment> "Relación que indica que una construcción ha sufrido una o más reformas."@es .
+<https://edint.es/def/catastro#hasRenovation> <http://www.w3.org/2000/01/rdf-schema#comment> "Relationship indicating that a construction has undergone one or more renovation events."@en .
+<https://edint.es/def/catastro#hasRenovation> <http://www.w3.org/2000/01/rdf-schema#label> "has renovation"@en .
+<https://edint.es/def/catastro#hasRenovation> <http://www.w3.org/2000/01/rdf-schema#label> "tiene reforma"@es .
+# 
+# https://edint.es/def/catastro#hasUse
+<https://edint.es/def/catastro#hasUse> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://edint.es/def/catastro#hasUse> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid23 .
+_:genid23 <http://www.w3.org/2002/07/owl#unionOf> _:genid25 .
+_:genid25 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid24 .
+_:genid24 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid24 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://edint.es/def/catastro#CadastralProperty> .
+_:genid24 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid25 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://edint.es/def/catastro#CadastralConstruction> .
+_:genid25 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid23 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://edint.es/def/catastro#hasUse> <http://www.w3.org/2000/01/rdf-schema#range> _:genid26 .
+_:genid26 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+_:genid26 <http://www.w3.org/2002/07/owl#intersectionOf> _:genid29 .
+_:genid29 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid27 .
+_:genid27 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid27 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:genid28 .
+_:genid28 <http://www.w3.org/2002/07/owl#hasValue> <http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/uso> .
+_:genid28 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2004/02/skos/core#inScheme> .
+_:genid28 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+_:genid27 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid29 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.w3.org/2004/02/skos/core#Concept> .
+_:genid29 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+<https://edint.es/def/catastro#hasUse> <http://www.w3.org/2000/01/rdf-schema#comment> "Relación que asigna un uso principal a un inmueble o construcción. Los conceptos de uso se definen en el vocabulario SKOS externo en http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/uso."@es .
+<https://edint.es/def/catastro#hasUse> <http://www.w3.org/2000/01/rdf-schema#comment> "Relationship that assigns a primary use to a property or construction. Use concepts are defined in the external SKOS vocabulary at http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/uso."@en .
+<https://edint.es/def/catastro#hasUse> <http://www.w3.org/2000/01/rdf-schema#label> "has use"@en .
+<https://edint.es/def/catastro#hasUse> <http://www.w3.org/2000/01/rdf-schema#label> "tiene uso"@es .
+# 
+# https://edint.es/def/catastro#onCadastralParcel
+<https://edint.es/def/catastro#onCadastralParcel> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://edint.es/def/catastro#onCadastralParcel> <http://www.w3.org/2000/01/rdf-schema#domain> <https://edint.es/def/catastro#CadastralProperty> .
+<https://edint.es/def/catastro#onCadastralParcel> <http://www.w3.org/2000/01/rdf-schema#range> <https://edint.es/def/catastro#CadastralParcel> .
+<https://edint.es/def/catastro#onCadastralParcel> <http://www.w3.org/2000/01/rdf-schema#comment> "Relación que indica que un inmueble catastral está ubicado sobre una única parcela catastral."@es .
+<https://edint.es/def/catastro#onCadastralParcel> <http://www.w3.org/2000/01/rdf-schema#comment> "Relationship indicating that a cadastral property is located on exactly one cadastral parcel."@en .
+<https://edint.es/def/catastro#onCadastralParcel> <http://www.w3.org/2000/01/rdf-schema#label> "on cadastral parcel"@en .
+<https://edint.es/def/catastro#onCadastralParcel> <http://www.w3.org/2000/01/rdf-schema#label> "sobre parcela catastral"@es .
+# 
+# https://edint.es/def/catastro#onCadastralProperty
+<https://edint.es/def/catastro#onCadastralProperty> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://edint.es/def/catastro#onCadastralProperty> <http://www.w3.org/2000/01/rdf-schema#domain> <https://edint.es/def/catastro#CadastralConstruction> .
+<https://edint.es/def/catastro#onCadastralProperty> <http://www.w3.org/2000/01/rdf-schema#range> <https://edint.es/def/catastro#CadastralProperty> .
+<https://edint.es/def/catastro#onCadastralProperty> <http://www.w3.org/2000/01/rdf-schema#comment> "Relación que indica que una construcción catastral está ubicada sobre un inmueble catastral específico."@es .
+<https://edint.es/def/catastro#onCadastralProperty> <http://www.w3.org/2000/01/rdf-schema#comment> "Relationship indicating that a cadastral construction is located on a specific cadastral property."@en .
+<https://edint.es/def/catastro#onCadastralProperty> <http://www.w3.org/2000/01/rdf-schema#label> "en inmueble catastral"@es .
+<https://edint.es/def/catastro#onCadastralProperty> <http://www.w3.org/2000/01/rdf-schema#label> "on cadastral property"@en .
+# 
+# https://edint.es/def/catastro#parcelReferenceFor
+<https://edint.es/def/catastro#parcelReferenceFor> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://edint.es/def/catastro#parcelReferenceFor> <http://www.w3.org/2000/01/rdf-schema#domain> <https://edint.es/def/catastro#ParcelReference> .
+<https://edint.es/def/catastro#parcelReferenceFor> <http://www.w3.org/2000/01/rdf-schema#range> <https://edint.es/def/catastro#CadastralParcel> .
+<https://edint.es/def/catastro#parcelReferenceFor> <http://www.w3.org/2000/01/rdf-schema#comment> "Relación que indica que una referencia de parcela identifica una parcela catastral específica."@es .
+<https://edint.es/def/catastro#parcelReferenceFor> <http://www.w3.org/2000/01/rdf-schema#comment> "Relationship indicating that a parcel reference identifies a specific cadastral parcel."@en .
+<https://edint.es/def/catastro#parcelReferenceFor> <http://www.w3.org/2000/01/rdf-schema#label> "parcel reference for"@en .
+<https://edint.es/def/catastro#parcelReferenceFor> <http://www.w3.org/2000/01/rdf-schema#label> "referencia de parcela para"@es .
+# 
+# https://edint.es/def/catastro#propertyReferenceFor
+<https://edint.es/def/catastro#propertyReferenceFor> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://edint.es/def/catastro#propertyReferenceFor> <http://www.w3.org/2000/01/rdf-schema#domain> <https://edint.es/def/catastro#PropertyReference> .
+<https://edint.es/def/catastro#propertyReferenceFor> <http://www.w3.org/2000/01/rdf-schema#range> <https://edint.es/def/catastro#CadastralProperty> .
+<https://edint.es/def/catastro#propertyReferenceFor> <http://www.w3.org/2000/01/rdf-schema#comment> "Relación que indica que una referencia de inmueble identifica un inmueble catastral específico."@es .
+<https://edint.es/def/catastro#propertyReferenceFor> <http://www.w3.org/2000/01/rdf-schema#comment> "Relationship indicating that a property reference identifies a specific cadastral property."@en .
+<https://edint.es/def/catastro#propertyReferenceFor> <http://www.w3.org/2000/01/rdf-schema#label> "property reference for"@en .
+<https://edint.es/def/catastro#propertyReferenceFor> <http://www.w3.org/2000/01/rdf-schema#label> "referencia de inmueble para"@es .
+# 
+# https://edint.es/def/catastro#renovationOf
+<https://edint.es/def/catastro#renovationOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://edint.es/def/catastro#renovationOf> <http://www.w3.org/2000/01/rdf-schema#domain> <https://edint.es/def/catastro#Renovation> .
+<https://edint.es/def/catastro#renovationOf> <http://www.w3.org/2000/01/rdf-schema#range> <https://edint.es/def/catastro#CadastralConstruction> .
+<https://edint.es/def/catastro#renovationOf> <http://www.w3.org/2000/01/rdf-schema#comment> "Relación que indica que un evento de reforma se aplica a una construcción específica."@es .
+<https://edint.es/def/catastro#renovationOf> <http://www.w3.org/2000/01/rdf-schema#comment> "Relationship indicating that a renovation event applies to a specific construction."@en .
+<https://edint.es/def/catastro#renovationOf> <http://www.w3.org/2000/01/rdf-schema#label> "reforma de"@es .
+<https://edint.es/def/catastro#renovationOf> <http://www.w3.org/2000/01/rdf-schema#label> "renovation of"@en .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Data properties
+# #
+# #################################################################
+# 
+# 
+# https://edint.es/def/catastro#cadastralValue
+<https://edint.es/def/catastro#cadastralValue> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://edint.es/def/catastro#cadastralValue> <http://www.w3.org/2000/01/rdf-schema#domain> <https://edint.es/def/catastro#CadastralProperty> .
+<https://edint.es/def/catastro#cadastralValue> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#float> .
+<https://edint.es/def/catastro#cadastralValue> <http://www.w3.org/2000/01/rdf-schema#comment> "Technical value of the land and buildings in rural and urban properties and properties with special characteristics, prepared by the Cadastral Management and Tax Cooperation Center, which serves as the taxable base for the property tax and as a reference value in other taxes."@en .
+<https://edint.es/def/catastro#cadastralValue> <http://www.w3.org/2000/01/rdf-schema#comment> "Valor técnico del suelo y de las construcciones en los inmuebles rústicos y urbanos y de características especiales, elaborado por el Centro de Gestión Catastral y Cooperación Tributaria, que sirve de base imponible al impuesto sobre bienes inmuebles y como valor de referencia en otros tributos."@es .
+<https://edint.es/def/catastro#cadastralValue> <http://www.w3.org/2000/01/rdf-schema#label> "cadastral value"@en .
+<https://edint.es/def/catastro#cadastralValue> <http://www.w3.org/2000/01/rdf-schema#label> "valor catastral"@es .
+# 
+# https://edint.es/def/catastro#constructionYear
+<https://edint.es/def/catastro#constructionYear> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://edint.es/def/catastro#constructionYear> <http://www.w3.org/2000/01/rdf-schema#domain> <https://edint.es/def/catastro#CadastralConstruction> .
+<https://edint.es/def/catastro#constructionYear> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#gYear> .
+<https://edint.es/def/catastro#constructionYear> <http://www.w3.org/2000/01/rdf-schema#comment> "Año en que se construyó el edificio."@es .
+<https://edint.es/def/catastro#constructionYear> <http://www.w3.org/2000/01/rdf-schema#comment> "Year in which the building was constructed."@en .
+<https://edint.es/def/catastro#constructionYear> <http://www.w3.org/2000/01/rdf-schema#label> "año de construcción"@es .
+<https://edint.es/def/catastro#constructionYear> <http://www.w3.org/2000/01/rdf-schema#label> "construction year"@en .
+# 
+# https://edint.es/def/catastro#door
+<https://edint.es/def/catastro#door> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://edint.es/def/catastro#door> <http://www.w3.org/2000/01/rdf-schema#domain> <https://edint.es/def/catastro#CadastralConstruction> .
+<https://edint.es/def/catastro#door> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://edint.es/def/catastro#door> <http://www.w3.org/2000/01/rdf-schema#comment> "Door or unit identifier within a floor and staircase."@en .
+<https://edint.es/def/catastro#door> <http://www.w3.org/2000/01/rdf-schema#comment> "Identificador de puerta o unidad dentro de una planta y escalera."@es .
+<https://edint.es/def/catastro#door> <http://www.w3.org/2000/01/rdf-schema#label> "door"@en .
+<https://edint.es/def/catastro#door> <http://www.w3.org/2000/01/rdf-schema#label> "puerta"@es .
+# 
+# https://edint.es/def/catastro#floor
+<https://edint.es/def/catastro#floor> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://edint.es/def/catastro#floor> <http://www.w3.org/2000/01/rdf-schema#domain> <https://edint.es/def/catastro#CadastralConstruction> .
+<https://edint.es/def/catastro#floor> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://edint.es/def/catastro#floor> <http://www.w3.org/2000/01/rdf-schema#comment> "Floor level identifier for a construction unit (can include basement levels like -1, -2)."@en .
+<https://edint.es/def/catastro#floor> <http://www.w3.org/2000/01/rdf-schema#comment> "Identificador de planta para una unidad de construcción (puede incluir plantas sótano como -1, -2)."@es .
+<https://edint.es/def/catastro#floor> <http://www.w3.org/2000/01/rdf-schema#label> "floor"@en .
+<https://edint.es/def/catastro#floor> <http://www.w3.org/2000/01/rdf-schema#label> "planta"@es .
+# 
+# https://edint.es/def/catastro#hasHorizontalDivision
+<https://edint.es/def/catastro#hasHorizontalDivision> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://edint.es/def/catastro#hasHorizontalDivision> <http://www.w3.org/2000/01/rdf-schema#domain> <https://edint.es/def/catastro#CadastralProperty> .
+<https://edint.es/def/catastro#hasHorizontalDivision> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#boolean> .
+<https://edint.es/def/catastro#hasHorizontalDivision> <http://www.w3.org/2000/01/rdf-schema#comment> "Boolean indicating whether a cadastral property is subject to horizontal division regime."@en .
+<https://edint.es/def/catastro#hasHorizontalDivision> <http://www.w3.org/2000/01/rdf-schema#comment> "Booleano que indica si un inmueble catastral está sujeto a régimen de división horizontal."@es .
+<https://edint.es/def/catastro#hasHorizontalDivision> <http://www.w3.org/2000/01/rdf-schema#label> "has horizontal division"@en .
+<https://edint.es/def/catastro#hasHorizontalDivision> <http://www.w3.org/2000/01/rdf-schema#label> "tiene división horizontal"@es .
+# 
+# https://edint.es/def/catastro#parcelReference
+<https://edint.es/def/catastro#parcelReference> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://edint.es/def/catastro#parcelReference> <http://www.w3.org/2000/01/rdf-schema#domain> <https://edint.es/def/catastro#ParcelReference> .
+<https://edint.es/def/catastro#parcelReference> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://edint.es/def/catastro#parcelReference> <http://www.w3.org/2000/01/rdf-schema#comment> "El código alfanumérico de 7 caracteres de la referencia de parcela (ej. 0569302VK)."@es .
+<https://edint.es/def/catastro#parcelReference> <http://www.w3.org/2000/01/rdf-schema#comment> "The 7-character alphanumeric parcel reference code (e.g., 0569302VK)."@en .
+<https://edint.es/def/catastro#parcelReference> <http://www.w3.org/2000/01/rdf-schema#label> "parcel reference"@en .
+<https://edint.es/def/catastro#parcelReference> <http://www.w3.org/2000/01/rdf-schema#label> "referencia de parcela"@es .
+<https://edint.es/def/catastro#parcelReference> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.sedecatastro.gob.es> .
+# 
+# https://edint.es/def/catastro#participation
+<https://edint.es/def/catastro#participation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://edint.es/def/catastro#participation> <http://www.w3.org/2000/01/rdf-schema#domain> <https://edint.es/def/catastro#CadastralProperty> .
+<https://edint.es/def/catastro#participation> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#decimal> .
+<https://edint.es/def/catastro#participation> <http://qudt.org/schema/qudt/unit> <http://qudt.org/vocab/unit/PCT> .
+<https://edint.es/def/catastro#participation> <http://www.w3.org/2000/01/rdf-schema#comment> "Percentage of participation in common elements of the property."@en .
+<https://edint.es/def/catastro#participation> <http://www.w3.org/2000/01/rdf-schema#comment> "Porcentaje de participación en elementos comunes del inmueble."@es .
+<https://edint.es/def/catastro#participation> <http://www.w3.org/2000/01/rdf-schema#label> "participación"@es .
+<https://edint.es/def/catastro#participation> <http://www.w3.org/2000/01/rdf-schema#label> "participation"@en .
+# 
+# https://edint.es/def/catastro#propertyReference
+<https://edint.es/def/catastro#propertyReference> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://edint.es/def/catastro#propertyReference> <http://www.w3.org/2000/01/rdf-schema#domain> <https://edint.es/def/catastro#PropertyReference> .
+<https://edint.es/def/catastro#propertyReference> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://edint.es/def/catastro#propertyReference> <http://www.w3.org/2000/01/rdf-schema#comment> "La parte de referencia de inmueble incluyendo dígito de control. Formato: alfanumérico con control (ej. TF8006N0001HZ)."@es .
+<https://edint.es/def/catastro#propertyReference> <http://www.w3.org/2000/01/rdf-schema#comment> "The property reference part including check digit. Format: alphanumeric with check (e.g., TF8006N0001HZ)."@en .
+<https://edint.es/def/catastro#propertyReference> <http://www.w3.org/2000/01/rdf-schema#label> "property reference"@en .
+<https://edint.es/def/catastro#propertyReference> <http://www.w3.org/2000/01/rdf-schema#label> "referencia de inmueble"@es .
+<https://edint.es/def/catastro#propertyReference> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.sedecatastro.gob.es> .
+# 
+# https://edint.es/def/catastro#renovationDate
+<https://edint.es/def/catastro#renovationDate> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://edint.es/def/catastro#renovationDate> <http://www.w3.org/2000/01/rdf-schema#domain> <https://edint.es/def/catastro#Renovation> .
+<https://edint.es/def/catastro#renovationDate> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#date> .
+<https://edint.es/def/catastro#renovationDate> <http://www.w3.org/2000/01/rdf-schema#comment> "Date when the renovation was performed."@en .
+<https://edint.es/def/catastro#renovationDate> <http://www.w3.org/2000/01/rdf-schema#comment> "Fecha en que se realizó la reforma."@es .
+<https://edint.es/def/catastro#renovationDate> <http://www.w3.org/2000/01/rdf-schema#label> "fecha de reforma"@es .
+<https://edint.es/def/catastro#renovationDate> <http://www.w3.org/2000/01/rdf-schema#label> "renovation date"@en .
+# 
+# https://edint.es/def/catastro#renovationType
+<https://edint.es/def/catastro#renovationType> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://edint.es/def/catastro#renovationType> <http://www.w3.org/2000/01/rdf-schema#domain> <https://edint.es/def/catastro#Renovation> .
+<https://edint.es/def/catastro#renovationType> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://edint.es/def/catastro#renovationType> <http://www.w3.org/2000/01/rdf-schema#comment> "Tipo de reforma realizada."@es .
+<https://edint.es/def/catastro#renovationType> <http://www.w3.org/2000/01/rdf-schema#comment> "Type of renovation performed."@en .
+<https://edint.es/def/catastro#renovationType> <http://www.w3.org/2000/01/rdf-schema#label> "renovation type"@en .
+<https://edint.es/def/catastro#renovationType> <http://www.w3.org/2000/01/rdf-schema#label> "tipo de reforma"@es .
+# 
+# https://edint.es/def/catastro#staircase
+<https://edint.es/def/catastro#staircase> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://edint.es/def/catastro#staircase> <http://www.w3.org/2000/01/rdf-schema#domain> <https://edint.es/def/catastro#CadastralConstruction> .
+<https://edint.es/def/catastro#staircase> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://edint.es/def/catastro#staircase> <http://www.w3.org/2000/01/rdf-schema#comment> "Identificador de escalera para una unidad de construcción dentro de un edificio."@es .
+<https://edint.es/def/catastro#staircase> <http://www.w3.org/2000/01/rdf-schema#comment> "Staircase identifier for a construction unit within a building."@en .
+<https://edint.es/def/catastro#staircase> <http://www.w3.org/2000/01/rdf-schema#label> "escalera"@es .
+<https://edint.es/def/catastro#staircase> <http://www.w3.org/2000/01/rdf-schema#label> "staircase"@en .
+# 
+# https://edint.es/def/catastro#supportPercentage
+<https://edint.es/def/catastro#supportPercentage> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://edint.es/def/catastro#supportPercentage> <http://www.w3.org/2000/01/rdf-schema#domain> <https://edint.es/def/catastro#CadastralConstruction> .
+<https://edint.es/def/catastro#supportPercentage> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#decimal> .
+<https://edint.es/def/catastro#supportPercentage> <http://qudt.org/schema/qudt/unit> <http://qudt.org/vocab/unit/PCT> .
+<https://edint.es/def/catastro#supportPercentage> <http://www.w3.org/2000/01/rdf-schema#comment> "Percentage of the construction area that is considered support area (common elements)."@en .
+<https://edint.es/def/catastro#supportPercentage> <http://www.w3.org/2000/01/rdf-schema#comment> "Porcentaje del área de construcción que se considera área de soporte (elementos comunes)."@es .
+<https://edint.es/def/catastro#supportPercentage> <http://www.w3.org/2000/01/rdf-schema#label> "porcentaje de soporte"@es .
+<https://edint.es/def/catastro#supportPercentage> <http://www.w3.org/2000/01/rdf-schema#label> "support percentage"@en .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Classes
+# #
+# #################################################################
+# 
+# 
+# http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/direccion-postal#DireccionPostal
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/direccion-postal#DireccionPostal> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://www.opengis.net/ont/geosparql#Feature
+<http://www.opengis.net/ont/geosparql#Feature> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://www.opengis.net/ont/geosparql#Geometry
+<http://www.opengis.net/ont/geosparql#Geometry> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://www.w3.org/2004/02/skos/core#Concept
+<http://www.w3.org/2004/02/skos/core#Concept> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://xmlns.com/foaf/0.1/Organization
+<http://xmlns.com/foaf/0.1/Organization> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# https://edint.es/def/catastro#CadastralConstruction
+<https://edint.es/def/catastro#CadastralConstruction> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://edint.es/def/catastro#CadastralConstruction> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.opengis.net/ont/geosparql#Feature> .
+<https://edint.es/def/catastro#CadastralConstruction> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid30 .
+_:genid30 <http://www.w3.org/2002/07/owl#onClass> <https://edint.es/def/catastro#CadastralProperty> .
+_:genid30 <http://www.w3.org/2002/07/owl#qualifiedCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid30 <http://www.w3.org/2002/07/owl#onProperty> <https://edint.es/def/catastro#onCadastralProperty> .
+_:genid30 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://edint.es/def/catastro#CadastralConstruction> <http://www.w3.org/2000/01/rdf-schema#comment> "Building or construction registered on a cadastral property. Includes data on area, use, construction characteristics, and renovations. A cadastral construction is located on exactly one cadastral property."@en .
+<https://edint.es/def/catastro#CadastralConstruction> <http://www.w3.org/2000/01/rdf-schema#comment> "Edificio o construcción registrada sobre un inmueble catastral. Incluye datos de superficie, uso, características constructivas y reformas. Una construcción catastral está ubicada sobre un único inmueble catastral."@es .
+<https://edint.es/def/catastro#CadastralConstruction> <http://www.w3.org/2000/01/rdf-schema#label> "Cadastral Construction"@en .
+<https://edint.es/def/catastro#CadastralConstruction> <http://www.w3.org/2000/01/rdf-schema#label> "Construcción Catastral"@es .
+# 
+# https://edint.es/def/catastro#CadastralParcel
+<https://edint.es/def/catastro#CadastralParcel> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://edint.es/def/catastro#CadastralParcel> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.opengis.net/ont/geosparql#Feature> .
+<https://edint.es/def/catastro#CadastralParcel> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid31 .
+_:genid31 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://www.opengis.net/ont/geosparql#Geometry> .
+_:genid31 <http://www.w3.org/2002/07/owl#onProperty> <http://www.opengis.net/ont/geosparql#hasGeometry> .
+_:genid31 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://edint.es/def/catastro#CadastralParcel> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid32 .
+_:genid32 <http://www.w3.org/2002/07/owl#onClass> <https://edint.es/def/catastro#ParcelReference> .
+_:genid32 <http://www.w3.org/2002/07/owl#qualifiedCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid32 <http://www.w3.org/2002/07/owl#onProperty> <https://edint.es/def/catastro#hasParcelReference> .
+_:genid32 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://edint.es/def/catastro#CadastralParcel> <http://www.w3.org/2000/01/rdf-schema#comment> "Basic unit of territorial division in the Spanish Cadastre. Represents a plot of land delimited geographically, which may contain one or more properties."@en .
+<https://edint.es/def/catastro#CadastralParcel> <http://www.w3.org/2000/01/rdf-schema#comment> "Unidad básica de división territorial en el Catastro Español. Representa una porción de terreno delimitada geográficamente, que puede contener uno o más inmuebles."@es .
+<https://edint.es/def/catastro#CadastralParcel> <http://www.w3.org/2000/01/rdf-schema#label> "Cadastral Parcel"@en .
+<https://edint.es/def/catastro#CadastralParcel> <http://www.w3.org/2000/01/rdf-schema#label> "Parcela Catastral"@es .
+# 
+# https://edint.es/def/catastro#CadastralProperty
+<https://edint.es/def/catastro#CadastralProperty> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://edint.es/def/catastro#CadastralProperty> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.opengis.net/ont/geosparql#Feature> .
+<https://edint.es/def/catastro#CadastralProperty> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid33 .
+_:genid33 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://edint.es/def/catastro#CadastralConstruction> .
+_:genid33 <http://www.w3.org/2002/07/owl#onProperty> <https://edint.es/def/catastro#hasCadastralConstruction> .
+_:genid33 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://edint.es/def/catastro#CadastralProperty> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid34 .
+_:genid34 <http://www.w3.org/2002/07/owl#onClass> <https://edint.es/def/catastro#PropertyReference> .
+_:genid34 <http://www.w3.org/2002/07/owl#qualifiedCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid34 <http://www.w3.org/2002/07/owl#onProperty> <https://edint.es/def/catastro#hasPropertyReference> .
+_:genid34 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://edint.es/def/catastro#CadastralProperty> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid35 .
+_:genid35 <http://www.w3.org/2002/07/owl#onClass> <https://edint.es/def/catastro#CadastralParcel> .
+_:genid35 <http://www.w3.org/2002/07/owl#qualifiedCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid35 <http://www.w3.org/2002/07/owl#onProperty> <https://edint.es/def/catastro#onCadastralParcel> .
+_:genid35 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://edint.es/def/catastro#CadastralProperty> <http://www.w3.org/2000/01/rdf-schema#comment> "Bien inmueble inscrito en el Catastro. Puede ser un local, vivienda, o cualquier unidad de uso independiente dentro de una parcela. Un inmueble catastral puede tener una o más construcciones asociadas."@es .
+<https://edint.es/def/catastro#CadastralProperty> <http://www.w3.org/2000/01/rdf-schema#comment> "Real estate property registered in the Cadastre. Can be a premises, dwelling, or any independent use unit within a parcel. A cadastral property may have one or more constructions associated."@en .
+<https://edint.es/def/catastro#CadastralProperty> <http://www.w3.org/2000/01/rdf-schema#label> "Cadastral Property"@en .
+<https://edint.es/def/catastro#CadastralProperty> <http://www.w3.org/2000/01/rdf-schema#label> "Inmueble Catastral"@es .
+# 
+# https://edint.es/def/catastro#CadastralReference
+<https://edint.es/def/catastro#CadastralReference> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://edint.es/def/catastro#CadastralReference> <http://www.w3.org/2000/01/rdf-schema#comment> "Abstract parent class for cadastral reference types."@en .
+<https://edint.es/def/catastro#CadastralReference> <http://www.w3.org/2000/01/rdf-schema#comment> "Clase padre abstracta para los tipos de referencia catastral."@es .
+<https://edint.es/def/catastro#CadastralReference> <http://www.w3.org/2000/01/rdf-schema#label> "Cadastral Reference"@en .
+<https://edint.es/def/catastro#CadastralReference> <http://www.w3.org/2000/01/rdf-schema#label> "Referencia Catastral"@es .
+# 
+# https://edint.es/def/catastro#ParcelReference
+<https://edint.es/def/catastro#ParcelReference> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://edint.es/def/catastro#ParcelReference> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://edint.es/def/catastro#CadastralReference> .
+<https://edint.es/def/catastro#ParcelReference> <http://www.w3.org/2000/01/rdf-schema#comment> "Reference identifying a cadastral parcel (7-character alphanumeric code)."@en .
+<https://edint.es/def/catastro#ParcelReference> <http://www.w3.org/2000/01/rdf-schema#comment> "Referencia que identifica una parcela catastral (código alfanumérico de 7 caracteres)."@es .
+<https://edint.es/def/catastro#ParcelReference> <http://www.w3.org/2000/01/rdf-schema#label> "Parcel Reference"@en .
+<https://edint.es/def/catastro#ParcelReference> <http://www.w3.org/2000/01/rdf-schema#label> "Referencia de Parcela"@es .
+# 
+# https://edint.es/def/catastro#PropertyReference
+<https://edint.es/def/catastro#PropertyReference> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://edint.es/def/catastro#PropertyReference> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://edint.es/def/catastro#CadastralReference> .
+<https://edint.es/def/catastro#PropertyReference> <http://www.w3.org/2000/01/rdf-schema#comment> "Reference identifying a cadastral property, composed of the parcel reference and the property reference with check digit (e.g., TF8006N0001HZ)."@en .
+<https://edint.es/def/catastro#PropertyReference> <http://www.w3.org/2000/01/rdf-schema#comment> "Referencia que identifica un inmueble catastral, compuesta por la referencia de parcela y la referencia de inmueble con dígito de control (ej. TF8006N0001HZ)."@es .
+<https://edint.es/def/catastro#PropertyReference> <http://www.w3.org/2000/01/rdf-schema#label> "Property Reference"@en .
+<https://edint.es/def/catastro#PropertyReference> <http://www.w3.org/2000/01/rdf-schema#label> "Referencia de Inmueble"@es .
+# 
+# https://edint.es/def/catastro#Renovation
+<https://edint.es/def/catastro#Renovation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://edint.es/def/catastro#Renovation> <http://www.w3.org/2000/01/rdf-schema#comment> "Event or process of renovating a construction, including information about when it occurred and what type of renovation was performed."@en .
+<https://edint.es/def/catastro#Renovation> <http://www.w3.org/2000/01/rdf-schema#comment> "Evento o proceso de reforma de una construcción, incluyendo información sobre cuándo ocurrió y qué tipo de reforma se realizó."@es .
+<https://edint.es/def/catastro#Renovation> <http://www.w3.org/2000/01/rdf-schema#label> "Reforma"@es .
+<https://edint.es/def/catastro#Renovation> <http://www.w3.org/2000/01/rdf-schema#label> "Renovation"@en .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Individuals
+# #
+# #################################################################
+# 
+# 
+# http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/clase
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/clase> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+# 
+# http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/uso
+<http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/uso> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+# 
+# https://oeg.fi.upm.es/
+<https://oeg.fi.upm.es/> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://oeg.fi.upm.es/> <http://xmlns.com/foaf/0.1/name> "Ontology Engineering Group, UPM" .
+# 
+# Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/

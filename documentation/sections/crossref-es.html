@@ -1,0 +1,744 @@
+<h2 id="crossreference" class="list">T&eacute;rminos de Catastro Español para clases, propiedades de objeto y propiedades de datos <span class="backlink"> volver a <a href="#toc">&iacute;ndice</a></span></h2>
+Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad definida por Catastro Español.
+<div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="classes">
+ <h3 id="classes-headline" class="list">Clases</h3>
+ <ul class="hlist">
+  <li><a href="#CadastralConstruction" title="https://edint.es/def/catastro#CadastralConstruction">Construcción Catastral</a></li>
+  <li><a href="#CadastralProperty" title="https://edint.es/def/catastro#CadastralProperty">Inmueble Catastral</a></li>
+  <li><a href="#CadastralParcel" title="https://edint.es/def/catastro#CadastralParcel">Parcela Catastral</a></li>
+  <li><a href="#CadastralReference" title="https://edint.es/def/catastro#CadastralReference">Referencia Catastral</a></li>
+  <li><a href="#PropertyReference" title="https://edint.es/def/catastro#PropertyReference">Referencia de Inmueble</a></li>
+  <li><a href="#ParcelReference" title="https://edint.es/def/catastro#ParcelReference">Referencia de Parcela</a></li>
+  <li><a href="#Renovation" title="https://edint.es/def/catastro#Renovation">Reforma</a></li>
+ </ul>
+ <div class="entity" id="CadastralConstruction">
+  <h3>Construcción Catastral<sup class="type-c" title="clase">c</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#classes">Índice de clases</a> </span></h3>
+  <p><strong>IRI:</strong> https://edint.es/def/catastro#CadastralConstruction</p>
+  <div class="comment">
+   <span class="markdown">Edificio o construcción registrada sobre un inmueble catastral. Incluye datos de superficie, uso, características constructivas y reformas. Una construcción catastral está ubicada sobre un único inmueble catastral.</span>
+  </div>
+  <dl class="description">
+   <dt>tiene superclases</dt>
+   <dd>
+    <a href="http://www.opengis.net/ont/geosparql#Feature" target="_blank" title="http://www.opengis.net/ont/geosparql#Feature">Feature</a> <sup class="type-c" title="clase">c</sup>
+   </dd>
+   <dt>en dominio de</dt>
+   <dd>
+    <a href="#constructionYear" title="https://edint.es/def/catastro#constructionYear">año de construcción</a> <sup class="type-dp" title="Propiedad de datos">dp</sup>, <a href="#onCadastralProperty" title="https://edint.es/def/catastro#onCadastralProperty">en inmueble catastral</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#staircase" title="https://edint.es/def/catastro#staircase">escalera</a> <sup class="type-dp" title="Propiedad de datos">dp</sup>, <a href="#floor" title="https://edint.es/def/catastro#floor">planta</a> <sup class="type-dp" title="Propiedad de datos">dp</sup>, <a href="#supportPercentage" title="https://edint.es/def/catastro#supportPercentage">porcentaje de soporte</a> <sup class="type-dp" title="Propiedad de datos">dp</sup>, <a href="#door" title="https://edint.es/def/catastro#door">puerta</a> <sup class="type-dp" title="Propiedad de datos">dp</sup>, <a href="#hasRenovation" title="https://edint.es/def/catastro#hasRenovation">tiene reforma</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasUse" title="https://edint.es/def/catastro#hasUse">tiene uso</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>
+   </dd>
+   <dt>en rango de</dt>
+   <dd>
+    <a href="#renovationOf" title="https://edint.es/def/catastro#renovationOf">reforma de</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasCadastralConstruction" title="https://edint.es/def/catastro#hasCadastralConstruction">tiene construcción catastral</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="CadastralProperty">
+  <h3>Inmueble Catastral<sup class="type-c" title="clase">c</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#classes">Índice de clases</a> </span></h3>
+  <p><strong>IRI:</strong> https://edint.es/def/catastro#CadastralProperty</p>
+  <div class="comment">
+   <span class="markdown">Bien inmueble inscrito en el Catastro. Puede ser un local, vivienda, o cualquier unidad de uso independiente dentro de una parcela. Un inmueble catastral puede tener una o más construcciones asociadas.</span>
+  </div>
+  <dl class="description">
+   <dt>tiene superclases</dt>
+   <dd>
+    <a href="http://www.opengis.net/ont/geosparql#Feature" target="_blank" title="http://www.opengis.net/ont/geosparql#Feature">Feature</a> <sup class="type-c" title="clase">c</sup>
+   </dd>
+   <dt>en dominio de</dt>
+   <dd>
+    <a href="#http://schema.org/address" title="http://schema.org/address">dirección</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#participation" title="https://edint.es/def/catastro#participation">participación</a> <sup class="type-dp" title="Propiedad de datos">dp</sup>, <a href="#onCadastralParcel" title="https://edint.es/def/catastro#onCadastralParcel">sobre parcela catastral</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasClass" title="https://edint.es/def/catastro#hasClass">tiene clase</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasCadastralConstruction" title="https://edint.es/def/catastro#hasCadastralConstruction">tiene construcción catastral</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasHorizontalDivision" title="https://edint.es/def/catastro#hasHorizontalDivision">tiene división horizontal</a> <sup class="type-dp" title="Propiedad de datos">dp</sup>, <a href="#hasCadastralReference" title="https://edint.es/def/catastro#hasCadastralReference">tiene referencia catastral</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasPropertyReference" title="https://edint.es/def/catastro#hasPropertyReference">tiene referencia de inmueble</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasUse" title="https://edint.es/def/catastro#hasUse">tiene uso</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#cadastralValue" title="https://edint.es/def/catastro#cadastralValue">valor catastral</a> <sup class="type-dp" title="Propiedad de datos">dp</sup>
+   </dd>
+   <dt>en rango de</dt>
+   <dd>
+    <a href="#onCadastralProperty" title="https://edint.es/def/catastro#onCadastralProperty">en inmueble catastral</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#propertyReferenceFor" title="https://edint.es/def/catastro#propertyReferenceFor">referencia de inmueble para</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasCadastralProperty" title="https://edint.es/def/catastro#hasCadastralProperty">tiene inmueble catastral</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="CadastralParcel">
+  <h3>Parcela Catastral<sup class="type-c" title="clase">c</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#classes">Índice de clases</a> </span></h3>
+  <p><strong>IRI:</strong> https://edint.es/def/catastro#CadastralParcel</p>
+  <div class="comment">
+   <span class="markdown">Unidad básica de división territorial en el Catastro Español. Representa una porción de terreno delimitada geográficamente, que puede contener uno o más inmuebles.</span>
+  </div>
+  <dl class="description">
+   <dt>tiene superclases</dt>
+   <dd>
+    <a href="http://www.opengis.net/ont/geosparql#Feature" target="_blank" title="http://www.opengis.net/ont/geosparql#Feature">Feature</a> <sup class="type-c" title="clase">c</sup>
+   </dd>
+   <dt>en dominio de</dt>
+   <dd>
+    <a href="#http://schema.org/address" title="http://schema.org/address">dirección</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasClass" title="https://edint.es/def/catastro#hasClass">tiene clase</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasCadastralProperty" title="https://edint.es/def/catastro#hasCadastralProperty">tiene inmueble catastral</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasCadastralReference" title="https://edint.es/def/catastro#hasCadastralReference">tiene referencia catastral</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasParcelReference" title="https://edint.es/def/catastro#hasParcelReference">tiene referencia de parcela</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>
+   </dd>
+   <dt>en rango de</dt>
+   <dd>
+    <a href="#parcelReferenceFor" title="https://edint.es/def/catastro#parcelReferenceFor">referencia de parcela para</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#onCadastralParcel" title="https://edint.es/def/catastro#onCadastralParcel">sobre parcela catastral</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="CadastralReference">
+  <h3>Referencia Catastral<sup class="type-c" title="clase">c</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#classes">Índice de clases</a> </span></h3>
+  <p><strong>IRI:</strong> https://edint.es/def/catastro#CadastralReference</p>
+  <div class="comment">
+   <span class="markdown">Clase padre abstracta para los tipos de referencia catastral.</span>
+  </div>
+  <dl class="description">
+   <dt>tiene subclases</dt>
+   <dd>
+    <a href="#PropertyReference" title="https://edint.es/def/catastro#PropertyReference">Referencia de Inmueble</a> <sup class="type-c" title="clase">c</sup>, <a href="#ParcelReference" title="https://edint.es/def/catastro#ParcelReference">Referencia de Parcela</a> <sup class="type-c" title="clase">c</sup>
+   </dd>
+   <dt>en rango de</dt>
+   <dd>
+    <a href="#hasCadastralReference" title="https://edint.es/def/catastro#hasCadastralReference">tiene referencia catastral</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="PropertyReference">
+  <h3>Referencia de Inmueble<sup class="type-c" title="clase">c</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#classes">Índice de clases</a> </span></h3>
+  <p><strong>IRI:</strong> https://edint.es/def/catastro#PropertyReference</p>
+  <div class="comment">
+   <span class="markdown">Referencia que identifica un inmueble catastral, compuesta por la referencia de parcela y la referencia de inmueble con dígito de control (ej. TF8006N0001HZ).</span>
+  </div>
+  <dl class="description">
+   <dt>tiene superclases</dt>
+   <dd>
+    <a href="#CadastralReference" title="https://edint.es/def/catastro#CadastralReference">Referencia Catastral</a> <sup class="type-c" title="clase">c</sup>
+   </dd>
+   <dt>en dominio de</dt>
+   <dd>
+    <a href="#propertyReference" title="https://edint.es/def/catastro#propertyReference">referencia de inmueble</a> <sup class="type-dp" title="Propiedad de datos">dp</sup>, <a href="#propertyReferenceFor" title="https://edint.es/def/catastro#propertyReferenceFor">referencia de inmueble para</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>
+   </dd>
+   <dt>en rango de</dt>
+   <dd>
+    <a href="#hasPropertyReference" title="https://edint.es/def/catastro#hasPropertyReference">tiene referencia de inmueble</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ParcelReference">
+  <h3>Referencia de Parcela<sup class="type-c" title="clase">c</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#classes">Índice de clases</a> </span></h3>
+  <p><strong>IRI:</strong> https://edint.es/def/catastro#ParcelReference</p>
+  <div class="comment">
+   <span class="markdown">Referencia que identifica una parcela catastral (código alfanumérico de 7 caracteres).</span>
+  </div>
+  <dl class="description">
+   <dt>tiene superclases</dt>
+   <dd>
+    <a href="#CadastralReference" title="https://edint.es/def/catastro#CadastralReference">Referencia Catastral</a> <sup class="type-c" title="clase">c</sup>
+   </dd>
+   <dt>en dominio de</dt>
+   <dd>
+    <a href="#parcelReference" title="https://edint.es/def/catastro#parcelReference">referencia de parcela</a> <sup class="type-dp" title="Propiedad de datos">dp</sup>, <a href="#parcelReferenceFor" title="https://edint.es/def/catastro#parcelReferenceFor">referencia de parcela para</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>
+   </dd>
+   <dt>en rango de</dt>
+   <dd>
+    <a href="#hasParcelReference" title="https://edint.es/def/catastro#hasParcelReference">tiene referencia de parcela</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Renovation">
+  <h3>Reforma<sup class="type-c" title="clase">c</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#classes">Índice de clases</a> </span></h3>
+  <p><strong>IRI:</strong> https://edint.es/def/catastro#Renovation</p>
+  <div class="comment">
+   <span class="markdown">Evento o proceso de reforma de una construcción, incluyendo información sobre cuándo ocurrió y qué tipo de reforma se realizó.</span>
+  </div>
+  <dl class="description">
+   <dt>en dominio de</dt>
+   <dd>
+    <a href="#renovationDate" title="https://edint.es/def/catastro#renovationDate">fecha de reforma</a> <sup class="type-dp" title="Propiedad de datos">dp</sup>, <a href="#renovationOf" title="https://edint.es/def/catastro#renovationOf">reforma de</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#renovationType" title="https://edint.es/def/catastro#renovationType">tipo de reforma</a> <sup class="type-dp" title="Propiedad de datos">dp</sup>
+   </dd>
+   <dt>en rango de</dt>
+   <dd>
+    <a href="#hasRenovation" title="https://edint.es/def/catastro#hasRenovation">tiene reforma</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>
+   </dd>
+  </dl>
+ </div>
+</div><div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="objectproperties">
+ <h2>Propiedades entre objetos</h2>
+ <ul class="hlist">
+  <li><a href="#http://schema.org/address" title="http://schema.org/address">dirección</a></li>
+  <li><a href="#onCadastralProperty" title="https://edint.es/def/catastro#onCadastralProperty">en inmueble catastral</a></li>
+  <li><a href="#propertyReferenceFor" title="https://edint.es/def/catastro#propertyReferenceFor">referencia de inmueble para</a></li>
+  <li><a href="#parcelReferenceFor" title="https://edint.es/def/catastro#parcelReferenceFor">referencia de parcela para</a></li>
+  <li><a href="#renovationOf" title="https://edint.es/def/catastro#renovationOf">reforma de</a></li>
+  <li><a href="#onCadastralParcel" title="https://edint.es/def/catastro#onCadastralParcel">sobre parcela catastral</a></li>
+  <li><a href="#hasClass" title="https://edint.es/def/catastro#hasClass">tiene clase</a></li>
+  <li><a href="#hasCadastralConstruction" title="https://edint.es/def/catastro#hasCadastralConstruction">tiene construcción catastral</a></li>
+  <li><a href="#hasCadastralProperty" title="https://edint.es/def/catastro#hasCadastralProperty">tiene inmueble catastral</a></li>
+  <li><a href="#hasCadastralReference" title="https://edint.es/def/catastro#hasCadastralReference">tiene referencia catastral</a></li>
+  <li><a href="#hasPropertyReference" title="https://edint.es/def/catastro#hasPropertyReference">tiene referencia de inmueble</a></li>
+  <li><a href="#hasParcelReference" title="https://edint.es/def/catastro#hasParcelReference">tiene referencia de parcela</a></li>
+  <li><a href="#hasRenovation" title="https://edint.es/def/catastro#hasRenovation">tiene reforma</a></li>
+  <li><a href="#hasUse" title="https://edint.es/def/catastro#hasUse">tiene uso</a></li>
+ </ul>
+ <div class="entity" id="http://schema.org/address">
+  <h3>dirección<sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#objectproperties">Índice de propiedades de objetos</a> </span></h3>
+  <p><strong>IRI:</strong> http://schema.org/address</p>
+  <div class="comment">
+   <span class="markdown">Relación que vincula un inmueble o parcela catastral con su dirección postal. A través de esta relación, se puede obtener información de ubicación (municipio, provincia, código postal) de la DirecciónPostal enlazada.</span>
+  </div>
+  <dl class="definedBy">
+   <dt>Definida por</dt>
+   <dd>
+    <a href="http://schema.org">http://schema.org</a>
+   </dd>
+  </dl>
+  <div class="description">
+   <dl>
+    <dt>dominio</dt>
+    <dd>
+     <a href="#CadastralParcel" title="https://edint.es/def/catastro#CadastralParcel">Parcela Catastral</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#CadastralProperty" title="https://edint.es/def/catastro#CadastralProperty">Inmueble Catastral</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>rango</dt>
+    <dd>
+     <a href="http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/direccion-postal#DireccionPostal" target="_blank" title="http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/direccion-postal#DireccionPostal">Direccion Postal</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="onCadastralProperty">
+  <h3>en inmueble catastral<sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#objectproperties">Índice de propiedades de objetos</a> </span></h3>
+  <p><strong>IRI:</strong> https://edint.es/def/catastro#onCadastralProperty</p>
+  <div class="comment">
+   <span class="markdown">Relación que indica que una construcción catastral está ubicada sobre un inmueble catastral específico.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>dominio</dt>
+    <dd>
+     <a href="#CadastralConstruction" title="https://edint.es/def/catastro#CadastralConstruction">Construcción Catastral</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>rango</dt>
+    <dd>
+     <a href="#CadastralProperty" title="https://edint.es/def/catastro#CadastralProperty">Inmueble Catastral</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>inversa de</dt>
+    <dd>
+     <a href="#hasCadastralConstruction" title="https://edint.es/def/catastro#hasCadastralConstruction">tiene construcción catastral</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="propertyReferenceFor">
+  <h3>referencia de inmueble para<sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#objectproperties">Índice de propiedades de objetos</a> </span></h3>
+  <p><strong>IRI:</strong> https://edint.es/def/catastro#propertyReferenceFor</p>
+  <div class="comment">
+   <span class="markdown">Relación que indica que una referencia de inmueble identifica un inmueble catastral específico.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>dominio</dt>
+    <dd>
+     <a href="#PropertyReference" title="https://edint.es/def/catastro#PropertyReference">Referencia de Inmueble</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>rango</dt>
+    <dd>
+     <a href="#CadastralProperty" title="https://edint.es/def/catastro#CadastralProperty">Inmueble Catastral</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>inversa de</dt>
+    <dd>
+     <a href="#hasPropertyReference" title="https://edint.es/def/catastro#hasPropertyReference">tiene referencia de inmueble</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="parcelReferenceFor">
+  <h3>referencia de parcela para<sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#objectproperties">Índice de propiedades de objetos</a> </span></h3>
+  <p><strong>IRI:</strong> https://edint.es/def/catastro#parcelReferenceFor</p>
+  <div class="comment">
+   <span class="markdown">Relación que indica que una referencia de parcela identifica una parcela catastral específica.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>dominio</dt>
+    <dd>
+     <a href="#ParcelReference" title="https://edint.es/def/catastro#ParcelReference">Referencia de Parcela</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>rango</dt>
+    <dd>
+     <a href="#CadastralParcel" title="https://edint.es/def/catastro#CadastralParcel">Parcela Catastral</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>inversa de</dt>
+    <dd>
+     <a href="#hasParcelReference" title="https://edint.es/def/catastro#hasParcelReference">tiene referencia de parcela</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="renovationOf">
+  <h3>reforma de<sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#objectproperties">Índice de propiedades de objetos</a> </span></h3>
+  <p><strong>IRI:</strong> https://edint.es/def/catastro#renovationOf</p>
+  <div class="comment">
+   <span class="markdown">Relación que indica que un evento de reforma se aplica a una construcción específica.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>dominio</dt>
+    <dd>
+     <a href="#Renovation" title="https://edint.es/def/catastro#Renovation">Reforma</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>rango</dt>
+    <dd>
+     <a href="#CadastralConstruction" title="https://edint.es/def/catastro#CadastralConstruction">Construcción Catastral</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>inversa de</dt>
+    <dd>
+     <a href="#hasRenovation" title="https://edint.es/def/catastro#hasRenovation">tiene reforma</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="onCadastralParcel">
+  <h3>sobre parcela catastral<sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#objectproperties">Índice de propiedades de objetos</a> </span></h3>
+  <p><strong>IRI:</strong> https://edint.es/def/catastro#onCadastralParcel</p>
+  <div class="comment">
+   <span class="markdown">Relación que indica que un inmueble catastral está ubicado sobre una única parcela catastral.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>dominio</dt>
+    <dd>
+     <a href="#CadastralProperty" title="https://edint.es/def/catastro#CadastralProperty">Inmueble Catastral</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>rango</dt>
+    <dd>
+     <a href="#CadastralParcel" title="https://edint.es/def/catastro#CadastralParcel">Parcela Catastral</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>inversa de</dt>
+    <dd>
+     <a href="#hasCadastralProperty" title="https://edint.es/def/catastro#hasCadastralProperty">tiene inmueble catastral</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasClass">
+  <h3>tiene clase<sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#objectproperties">Índice de propiedades de objetos</a> </span></h3>
+  <p><strong>IRI:</strong> https://edint.es/def/catastro#hasClass</p>
+  <div class="comment">
+   <span class="markdown">Relación que asigna una clasificación (urbano/rústico) a una parcela o inmueble. Los conceptos de clasificación se definen en el vocabulario SKOS externo en http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/clase.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>dominio</dt>
+    <dd>
+     <a href="#CadastralParcel" title="https://edint.es/def/catastro#CadastralParcel">Parcela Catastral</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#CadastralProperty" title="https://edint.es/def/catastro#CadastralProperty">Inmueble Catastral</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>rango</dt>
+    <dd>
+     <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="clase">c</sup> <span class="logic">and</span> (<a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="logic">value</span> <a href="http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/clase" target="_blank" title="http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/clase">clase</a> <sup class="type-ni" title="Individuo">ni</sup>)
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasCadastralConstruction">
+  <h3>tiene construcción catastral<sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#objectproperties">Índice de propiedades de objetos</a> </span></h3>
+  <p><strong>IRI:</strong> https://edint.es/def/catastro#hasCadastralConstruction</p>
+  <div class="comment">
+   <span class="markdown">Relación que indica las unidades constructivas específicas (locales/partes) que conforman un inmueble catastral.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>dominio</dt>
+    <dd>
+     <a href="#CadastralProperty" title="https://edint.es/def/catastro#CadastralProperty">Inmueble Catastral</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>rango</dt>
+    <dd>
+     <a href="#CadastralConstruction" title="https://edint.es/def/catastro#CadastralConstruction">Construcción Catastral</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>inversa de</dt>
+    <dd>
+     <a href="#onCadastralProperty" title="https://edint.es/def/catastro#onCadastralProperty">en inmueble catastral</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasCadastralProperty">
+  <h3>tiene inmueble catastral<sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#objectproperties">Índice de propiedades de objetos</a> </span></h3>
+  <p><strong>IRI:</strong> https://edint.es/def/catastro#hasCadastralProperty</p>
+  <div class="comment">
+   <span class="markdown">Relación que indica que una parcela catastral contiene uno o más inmuebles catastrales (ej. pisos en una división horizontal).</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>dominio</dt>
+    <dd>
+     <a href="#CadastralParcel" title="https://edint.es/def/catastro#CadastralParcel">Parcela Catastral</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>rango</dt>
+    <dd>
+     <a href="#CadastralProperty" title="https://edint.es/def/catastro#CadastralProperty">Inmueble Catastral</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>inversa de</dt>
+    <dd>
+     <a href="#onCadastralParcel" title="https://edint.es/def/catastro#onCadastralParcel">sobre parcela catastral</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasCadastralReference">
+  <h3>tiene referencia catastral<sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#objectproperties">Índice de propiedades de objetos</a> </span></h3>
+  <p><strong>IRI:</strong> https://edint.es/def/catastro#hasCadastralReference</p>
+  <div class="comment">
+   <span class="markdown">Relación que relaciona una parcela catastral o una propiedad catastral con su referencia catastral.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>dominio</dt>
+    <dd>
+     <a href="#CadastralParcel" title="https://edint.es/def/catastro#CadastralParcel">Parcela Catastral</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#CadastralProperty" title="https://edint.es/def/catastro#CadastralProperty">Inmueble Catastral</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>rango</dt>
+    <dd>
+     <a href="#CadastralReference" title="https://edint.es/def/catastro#CadastralReference">Referencia Catastral</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasPropertyReference">
+  <h3>tiene referencia de inmueble<sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#objectproperties">Índice de propiedades de objetos</a> </span></h3>
+  <p><strong>IRI:</strong> https://edint.es/def/catastro#hasPropertyReference</p>
+  <div class="comment">
+   <span class="markdown">Relación que vincula un inmueble catastral con su referencia de inmueble.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>dominio</dt>
+    <dd>
+     <a href="#CadastralProperty" title="https://edint.es/def/catastro#CadastralProperty">Inmueble Catastral</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>rango</dt>
+    <dd>
+     <a href="#PropertyReference" title="https://edint.es/def/catastro#PropertyReference">Referencia de Inmueble</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>inversa de</dt>
+    <dd>
+     <a href="#propertyReferenceFor" title="https://edint.es/def/catastro#propertyReferenceFor">referencia de inmueble para</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasParcelReference">
+  <h3>tiene referencia de parcela<sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#objectproperties">Índice de propiedades de objetos</a> </span></h3>
+  <p><strong>IRI:</strong> https://edint.es/def/catastro#hasParcelReference</p>
+  <div class="comment">
+   <span class="markdown">Relación que vincula una parcela catastral con su referencia de parcela.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>dominio</dt>
+    <dd>
+     <a href="#CadastralParcel" title="https://edint.es/def/catastro#CadastralParcel">Parcela Catastral</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>rango</dt>
+    <dd>
+     <a href="#ParcelReference" title="https://edint.es/def/catastro#ParcelReference">Referencia de Parcela</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>inversa de</dt>
+    <dd>
+     <a href="#parcelReferenceFor" title="https://edint.es/def/catastro#parcelReferenceFor">referencia de parcela para</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasRenovation">
+  <h3>tiene reforma<sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#objectproperties">Índice de propiedades de objetos</a> </span></h3>
+  <p><strong>IRI:</strong> https://edint.es/def/catastro#hasRenovation</p>
+  <div class="comment">
+   <span class="markdown">Relación que indica que una construcción ha sufrido una o más reformas.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>dominio</dt>
+    <dd>
+     <a href="#CadastralConstruction" title="https://edint.es/def/catastro#CadastralConstruction">Construcción Catastral</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>rango</dt>
+    <dd>
+     <a href="#Renovation" title="https://edint.es/def/catastro#Renovation">Reforma</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>inversa de</dt>
+    <dd>
+     <a href="#renovationOf" title="https://edint.es/def/catastro#renovationOf">reforma de</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasUse">
+  <h3>tiene uso<sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#objectproperties">Índice de propiedades de objetos</a> </span></h3>
+  <p><strong>IRI:</strong> https://edint.es/def/catastro#hasUse</p>
+  <div class="comment">
+   <span class="markdown">Relación que asigna un uso principal a un inmueble o construcción. Los conceptos de uso se definen en el vocabulario SKOS externo en http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/uso.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>dominio</dt>
+    <dd>
+     <a href="#CadastralConstruction" title="https://edint.es/def/catastro#CadastralConstruction">Construcción Catastral</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#CadastralProperty" title="https://edint.es/def/catastro#CadastralProperty">Inmueble Catastral</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>rango</dt>
+    <dd>
+     <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="clase">c</sup> <span class="logic">and</span> (<a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="logic">value</span> <a href="http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/uso" target="_blank" title="http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/uso">uso</a> <sup class="type-ni" title="Individuo">ni</sup>)
+    </dd>
+   </dl>
+  </div>
+ </div>
+</div><div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="dataproperties">
+ <h3 id="dataproperties-headline" class="list">Propiedades de datos</h3>
+ <ul class="hlist">
+  <li><a href="#constructionYear" title="https://edint.es/def/catastro#constructionYear">año de construcción</a></li>
+  <li><a href="#staircase" title="https://edint.es/def/catastro#staircase">escalera</a></li>
+  <li><a href="#renovationDate" title="https://edint.es/def/catastro#renovationDate">fecha de reforma</a></li>
+  <li><a href="#participation" title="https://edint.es/def/catastro#participation">participación</a></li>
+  <li><a href="#floor" title="https://edint.es/def/catastro#floor">planta</a></li>
+  <li><a href="#supportPercentage" title="https://edint.es/def/catastro#supportPercentage">porcentaje de soporte</a></li>
+  <li><a href="#door" title="https://edint.es/def/catastro#door">puerta</a></li>
+  <li><a href="#propertyReference" title="https://edint.es/def/catastro#propertyReference">referencia de inmueble</a></li>
+  <li><a href="#parcelReference" title="https://edint.es/def/catastro#parcelReference">referencia de parcela</a></li>
+  <li><a href="#hasHorizontalDivision" title="https://edint.es/def/catastro#hasHorizontalDivision">tiene división horizontal</a></li>
+  <li><a href="#renovationType" title="https://edint.es/def/catastro#renovationType">tipo de reforma</a></li>
+  <li><a href="#cadastralValue" title="https://edint.es/def/catastro#cadastralValue">valor catastral</a></li>
+ </ul>
+ <div class="entity" id="constructionYear">
+  <h3>año de construcción<sup class="type-dp" title="Propiedad de datos">dp</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#dataproperties">Índice de propiedades de datos</a> </span></h3>
+  <p><strong>IRI:</strong> https://edint.es/def/catastro#constructionYear</p>
+  <div class="comment">
+   <span class="markdown">Año en que se construyó el edificio.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>dominio</dt>
+    <dd>
+     <a href="#CadastralConstruction" title="https://edint.es/def/catastro#CadastralConstruction">Construcción Catastral</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>rango</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#gYear" target="_blank" title="http://www.w3.org/2001/XMLSchema#gYear">g Year</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="staircase">
+  <h3>escalera<sup class="type-dp" title="Propiedad de datos">dp</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#dataproperties">Índice de propiedades de datos</a> </span></h3>
+  <p><strong>IRI:</strong> https://edint.es/def/catastro#staircase</p>
+  <div class="comment">
+   <span class="markdown">Identificador de escalera para una unidad de construcción dentro de un edificio.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>dominio</dt>
+    <dd>
+     <a href="#CadastralConstruction" title="https://edint.es/def/catastro#CadastralConstruction">Construcción Catastral</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>rango</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="renovationDate">
+  <h3>fecha de reforma<sup class="type-dp" title="Propiedad de datos">dp</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#dataproperties">Índice de propiedades de datos</a> </span></h3>
+  <p><strong>IRI:</strong> https://edint.es/def/catastro#renovationDate</p>
+  <div class="comment">
+   <span class="markdown">Fecha en que se realizó la reforma.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>dominio</dt>
+    <dd>
+     <a href="#Renovation" title="https://edint.es/def/catastro#Renovation">Reforma</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>rango</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#date" target="_blank" title="http://www.w3.org/2001/XMLSchema#date">date</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="participation">
+  <h3>participación<sup class="type-dp" title="Propiedad de datos">dp</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#dataproperties">Índice de propiedades de datos</a> </span></h3>
+  <p><strong>IRI:</strong> https://edint.es/def/catastro#participation</p>
+  <div class="comment">
+   <span class="markdown">Porcentaje de participación en elementos comunes del inmueble.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>dominio</dt>
+    <dd>
+     <a href="#CadastralProperty" title="https://edint.es/def/catastro#CadastralProperty">Inmueble Catastral</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>rango</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#decimal" target="_blank" title="http://www.w3.org/2001/XMLSchema#decimal">decimal</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="floor">
+  <h3>planta<sup class="type-dp" title="Propiedad de datos">dp</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#dataproperties">Índice de propiedades de datos</a> </span></h3>
+  <p><strong>IRI:</strong> https://edint.es/def/catastro#floor</p>
+  <div class="comment">
+   <span class="markdown">Identificador de planta para una unidad de construcción (puede incluir plantas sótano como -1, -2).</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>dominio</dt>
+    <dd>
+     <a href="#CadastralConstruction" title="https://edint.es/def/catastro#CadastralConstruction">Construcción Catastral</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>rango</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="supportPercentage">
+  <h3>porcentaje de soporte<sup class="type-dp" title="Propiedad de datos">dp</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#dataproperties">Índice de propiedades de datos</a> </span></h3>
+  <p><strong>IRI:</strong> https://edint.es/def/catastro#supportPercentage</p>
+  <div class="comment">
+   <span class="markdown">Porcentaje del área de construcción que se considera área de soporte (elementos comunes).</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>dominio</dt>
+    <dd>
+     <a href="#CadastralConstruction" title="https://edint.es/def/catastro#CadastralConstruction">Construcción Catastral</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>rango</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#decimal" target="_blank" title="http://www.w3.org/2001/XMLSchema#decimal">decimal</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="door">
+  <h3>puerta<sup class="type-dp" title="Propiedad de datos">dp</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#dataproperties">Índice de propiedades de datos</a> </span></h3>
+  <p><strong>IRI:</strong> https://edint.es/def/catastro#door</p>
+  <div class="comment">
+   <span class="markdown">Identificador de puerta o unidad dentro de una planta y escalera.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>dominio</dt>
+    <dd>
+     <a href="#CadastralConstruction" title="https://edint.es/def/catastro#CadastralConstruction">Construcción Catastral</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>rango</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="propertyReference">
+  <h3>referencia de inmueble<sup class="type-dp" title="Propiedad de datos">dp</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#dataproperties">Índice de propiedades de datos</a> </span></h3>
+  <p><strong>IRI:</strong> https://edint.es/def/catastro#propertyReference</p>
+  <div class="comment">
+   <span class="markdown">La parte de referencia de inmueble incluyendo dígito de control. Formato: alfanumérico con control (ej. TF8006N0001HZ).</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>dominio</dt>
+    <dd>
+     <a href="#PropertyReference" title="https://edint.es/def/catastro#PropertyReference">Referencia de Inmueble</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>rango</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="parcelReference">
+  <h3>referencia de parcela<sup class="type-dp" title="Propiedad de datos">dp</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#dataproperties">Índice de propiedades de datos</a> </span></h3>
+  <p><strong>IRI:</strong> https://edint.es/def/catastro#parcelReference</p>
+  <div class="comment">
+   <span class="markdown">El código alfanumérico de 7 caracteres de la referencia de parcela (ej. 0569302VK).</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>dominio</dt>
+    <dd>
+     <a href="#ParcelReference" title="https://edint.es/def/catastro#ParcelReference">Referencia de Parcela</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>rango</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasHorizontalDivision">
+  <h3>tiene división horizontal<sup class="type-dp" title="Propiedad de datos">dp</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#dataproperties">Índice de propiedades de datos</a> </span></h3>
+  <p><strong>IRI:</strong> https://edint.es/def/catastro#hasHorizontalDivision</p>
+  <div class="comment">
+   <span class="markdown">Booleano que indica si un inmueble catastral está sujeto a régimen de división horizontal.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>dominio</dt>
+    <dd>
+     <a href="#CadastralProperty" title="https://edint.es/def/catastro#CadastralProperty">Inmueble Catastral</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>rango</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#boolean" target="_blank" title="http://www.w3.org/2001/XMLSchema#boolean">boolean</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="renovationType">
+  <h3>tipo de reforma<sup class="type-dp" title="Propiedad de datos">dp</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#dataproperties">Índice de propiedades de datos</a> </span></h3>
+  <p><strong>IRI:</strong> https://edint.es/def/catastro#renovationType</p>
+  <div class="comment">
+   <span class="markdown">Tipo de reforma realizada.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>dominio</dt>
+    <dd>
+     <a href="#Renovation" title="https://edint.es/def/catastro#Renovation">Reforma</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>rango</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="cadastralValue">
+  <h3>valor catastral<sup class="type-dp" title="Propiedad de datos">dp</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#dataproperties">Índice de propiedades de datos</a> </span></h3>
+  <p><strong>IRI:</strong> https://edint.es/def/catastro#cadastralValue</p>
+  <div class="comment">
+   <span class="markdown">Valor técnico del suelo y de las construcciones en los inmuebles rústicos y urbanos y de características especiales, elaborado por el Centro de Gestión Catastral y Cooperación Tributaria, que sirve de base imponible al impuesto sobre bienes inmuebles y como valor de referencia en otros tributos.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>dominio</dt>
+    <dd>
+     <a href="#CadastralProperty" title="https://edint.es/def/catastro#CadastralProperty">Inmueble Catastral</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>rango</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#float" target="_blank" title="http://www.w3.org/2001/XMLSchema#float">float</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+</div><div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="namedindividuals">
+ <h3 id="namedindividuals" class="list">Individuos</h3>
+ <ul class="hlist">
+  <li><a href="#https://oeg.fi.upm.es/" title="https://oeg.fi.upm.es/"> <span>https://oeg.fi.upm.es/</span> </a></li>
+ </ul>
+ <div class="entity" id="https://oeg.fi.upm.es/">
+  <h3>https://oeg.fi.upm.es/<sup class="type-ni" title="Individuo">ni</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#namedindividuals">Índice de individuos</a> </span></h3>
+  <p><strong>IRI:</strong> https://oeg.fi.upm.es/</p>
+ </div>
+</div><div id="legend">
+<h2>Leyenda <span class="backlink"> volver a <a href="#toc">ToC</a></span></h2>
+<div   class="entity">
+<sup class="type-c" title="Clases">c</sup>: Clases <br/>
+<sup class="type-op" title="Propiedades de objeto">op</sup>: Propiedades de objeto <br/>
+<sup class="type-dp" title="Propiedades de datos">dp</sup>: Propiedades de datos <br/>
+<sup class="type-ni" title="Individuos">ni</sup>: Individuos <br/>
+</div>
+</div>

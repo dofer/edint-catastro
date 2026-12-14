@@ -1,0 +1,2067 @@
+@prefix : <http://example.org/resource/catastro/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix callejero: <http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/callejero#> .
+@prefix edintkos-uso: <https://edint.es/kos/CadastralUse/> .
+@prefix edintkos-clase: <https://edint.es/kos/CadastralClass/> .
+@prefix catastro: <https://edint.es/def/catastro#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix qudtunit: <http://qudt.org/vocab/unit/> .
+
+[ rdf:type owl:Ontology ;
+   owl:imports <https://edint.es/def/catastro/0.2.1>
+ ] .
+
+# =============================================================================
+# EXAMPLE: Cadastral Parcel 8942103VK2793
+# =============================================================================
+# Data from 8942103VK2793S0001UO.pdf
+# =============================================================================
+
+# --- Cadastral Parcel ---
+
+:Parcela_8942103VK2793
+    a catastro:CadastralParcel ;
+    rdfs:label "Parcela 8942103VK2793"@es ;
+    rdfs:label "Parcel 8942103VK2793"@en ;
+    catastro:hasParcelReference :RefCatastral_8942103VK2793_Parcela ;
+    catastro:hasCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:hasClass edintkos-clase:Urban ;
+    dct:source <https://www.sedecatastro.gob.es> .
+
+:RefCatastral_8942103VK2793_Parcela
+    a catastro:ParcelReference ;
+    catastro:parcelReference "8942103VK2793" .
+
+# Geometry for the parcel
+:Geometria_Parcela_8942103VK2793
+    a geo:Geometry ;
+    geo:asWKT "<http://www.opengis.net/def/crs/EPSG/0/25830> polygon((430000.00 4470000.00, 430000.00 4470400.00, 430400.00 4470400.00, 430400.00 4470000.00, 430000.00 4470000.00))"^^geo:wktLiteral ;
+    geo:hasSerialization "GML geometry from INSPIRE Cadastral Parcels" ;
+    # Area: 407.586 m²
+    geo:hasArea [
+        a geo:SpatialMeasure ;
+        geo:measureAmount "407.586"^^xsd:double ;
+        qudt:unit qudtunit:M2
+    ] .
+
+
+# --- Address using callejero ontology ---
+
+# --- Address using the postal address vocabulary (esdir) ---
+
+@prefix schema: <http://schema.org/> .
+@prefix esdir: <http://vocab.linkeddata.es/datosabiertos/def/urbanismo-infraestructuras/direccion-postal#> .
+@prefix locn: <http://www.w3.org/ns/locn#> .
+
+# Create postal address entity according to the direccion-postal vocabulary
+:Via_BADAJOZ
+    a callejero:Via ;
+    rdfs:label "Calle Badajoz"@es ;
+    callejero:nombreVia "BADAJOZ" ;
+    callejero:tipoVia "CL" .  # CL = Calle
+
+:Dir_348B
+    a esdir:DireccionPostal ;
+    rdfs:label "Calle Badajoz 348[B]"@es ;
+    callejero:via :Via_BADAJOZ ;
+    callejero:portal "348" ;
+    locn:postCode "28223" ;
+    locn:postName "POZUELO DE ALARCÓN" ;
+    locn:addressArea "MADRID" .
+
+
+# --- Property (Inmueble) ---
+
+:Inmueble_8942103VK2793S0001UO
+    a catastro:CadastralProperty ;
+    rdfs:label "Inmueble 0001UO"@es ;
+    rdfs:label "Cadastral Property 0001UO"@en ;
+    catastro:hasPropertyReference :RefCatastral_8942103VK2793S0001UO_Property ;
+    catastro:participation "100.00"^^xsd:decimal ;
+    catastro:onCadastralParcel :Parcela_8942103VK2793 ;
+    catastro:hasUse edintkos-uso:Cultural ;
+    catastro:hasClass edintkos-clase:Urban ;
+    schema:address :Dir_348B ;
+    # Link to ALL constructions (98 total)
+    catastro:hasCadastralConstruction :Construccion_3_n2_01, :Construccion_3_n2_02, :Construccion_4_n2_01, :Construccion_4_n2_02, :Construccion_4_n2_03, :Construccion_4_n2_04, :Construccion_5_n2_01, :Construccion_5_n2_02, :Construccion_5_n2_03, :Construccion_6_n2_01, :Construccion_7_n2_01, :Construccion_1_n1_01, :Construccion_2_n1_01, :Construccion_2_n1_02, :Construccion_3_n1_01, :Construccion_4_n1_01, :Construccion_4_n1_02, :Construccion_4_n1_03, :Construccion_4_n1_04, :Construccion_5_n1_01, :Construccion_5_n1_02, :Construccion_6_n1_01, :Construccion_6_n1_02, :Construccion_7_n1_01, :Construccion_8_n1_01, :Construccion_8_n1_02, :Construccion_1_00_01, :Construccion_1_00_02, :Construccion_2_00_01, :Construccion_3_00_01, :Construccion_4_00_01, :Construccion_4_00_03, :Construccion_4_00_04, :Construccion_4_00_05, :Construccion_4_00_06, :Construccion_5_00_01, :Construccion_5_00_02, :Construccion_6_00_01, :Construccion_6_00_02, :Construccion_7_00_01, :Construccion_7_00_02, :Construccion_7_00_03, :Construccion_8_00_01, :Construccion_8_00_02, :Construccion_8_00_03, :Construccion_8_00_04, :Construccion_9_00_01, :Construccion_9_00_02, :Construccion_9_00_03, :Construccion_9_00_04, :Construccion_10_00_01, :Construccion_10_00_02, :Construccion_10_00_03, :Construccion_10_00_05, :Construccion_11_00_01, :Construccion_11_00_02, :Construccion_11_00_03, :Construccion_11_00_04, :Construccion_11_00_05, :Construccion_11_00_06, :Construccion_11_00_07, :Construccion_12_00_01, :Construccion_13_00_01, :Construccion_13_00_02, :Construccion_13_00_03, :Construccion_13_00_04, :Construccion_13_00_05, :Construccion_13_00_06, :Construccion_13_00_07, :Construccion_13_00_08, :Construccion_13_00_09, :Construccion_13_00_15, :Construccion_13_00_16, :Construccion_1_01_01, :Construccion_2_01_01, :Construccion_3_01_01, :Construccion_4_01_01, :Construccion_5_01_01, :Construccion_6_01_01, :Construccion_7_01_01, :Construccion_8_01_01, :Construccion_10_01_01, :Construccion_10_01_02, :Construccion_1_02_01, :Construccion_2_02_01, :Construccion_4_02_01, :Construccion_7_02_01, :Construccion_8_02_01, :Construccion_10_02_01, :Construccion_2_03_01, :Construccion_4_03_01, :Construccion_4_03_02, :Construccion_4_03_03, :Construccion_1_00_03, :Construccion_1_00_04, :Construccion_3_00_02, :Construccion_3_00_03, :Construccion_3_00_04 ;
+    dct:source <https://www.sedecatastro.gob.es> .
+
+:RefCatastral_8942103VK2793S0001UO_Property
+    a catastro:PropertyReference ;
+    catastro:parcelReference "8942103VK2793" ;
+    catastro:propertyReference "0001UO" .
+
+# =============================================================================
+# CADASTRAL CONSTRUCTIONS (ALL 30 constructions)
+# =============================================================================
+
+:Construccion_3_n2_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "ALMACEN 3/-2/01"@es ;
+    rdfs:label "ALMACEN 3/-2/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "3" ;
+    catastro:floor "-2" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_3_n2_01 .
+
+:Geometria_3_n2_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "232.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_3_n2_02
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 3/-2/02"@es ;
+    rdfs:label "ENSEÑANZA 3/-2/02"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "3" ;
+    catastro:floor "-2" ;
+    catastro:door "02" ;
+    geo:hasGeometry :Geometria_3_n2_02 .
+
+:Geometria_3_n2_02
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "1.335"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_4_n2_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "ALMACEN 4/-2/01"@es ;
+    rdfs:label "ALMACEN 4/-2/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "4" ;
+    catastro:floor "-2" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_4_n2_01 .
+
+:Geometria_4_n2_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "66.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_4_n2_02
+    rdfs:label "APARCAMIENTO 4/-2/02"@es ;
+    rdfs:label "APARCAMIENTO 4/-2/02"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "4" ;
+    catastro:floor "-2" ;
+    catastro:door "02" ;
+    geo:hasGeometry :Geometria_4_n2_02 .
+
+:Geometria_4_n2_02
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "1.408"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_4_n2_03
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 4/-2/03"@es ;
+    rdfs:label "ENSEÑANZA 4/-2/03"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "4" ;
+    catastro:floor "-2" ;
+    catastro:door "03" ;
+    geo:hasGeometry :Geometria_4_n2_03 .
+
+:Geometria_4_n2_03
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "1.224"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_4_n2_04
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 4/-2/04"@es ;
+    rdfs:label "ENSEÑANZA 4/-2/04"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "4" ;
+    catastro:floor "-2" ;
+    catastro:door "04" ;
+    geo:hasGeometry :Geometria_4_n2_04 .
+
+:Geometria_4_n2_04
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "81.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_5_n2_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "ALMACEN 5/-2/01"@es ;
+    rdfs:label "ALMACEN 5/-2/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "5" ;
+    catastro:floor "-2" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_5_n2_01 .
+
+:Geometria_5_n2_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "218.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_5_n2_02
+    a catastro:CadastralConstruction ;
+    rdfs:label "APARCAMIENTO 5/-2/02"@es ;
+    rdfs:label "APARCAMIENTO 5/-2/02"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "5" ;
+    catastro:floor "-2" ;
+    catastro:door "02" ;
+    geo:hasGeometry :Geometria_5_n2_02 .
+
+:Geometria_5_n2_02
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "798.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_5_n2_03
+    a catastro:CadastralConstruction ;
+    rdfs:label "SOPORT. 50% 5/-2/03"@es ;
+    rdfs:label "SOPORT. 50% 5/-2/03"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "5" ;
+    catastro:floor "-2" ;
+    catastro:door "03" ;
+    catastro:supportPercentage "50.00"^^xsd:decimal ;
+    geo:hasGeometry :Geometria_5_n2_03 .
+
+:Geometria_5_n2_03
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "21.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_6_n2_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "ALMACEN 6/-2/01"@es ;
+    rdfs:label "ALMACEN 6/-2/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "6" ;
+    catastro:floor "-2" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_6_n2_01 .
+
+:Geometria_6_n2_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "450.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_7_n2_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 7/-2/01"@es ;
+    rdfs:label "ENSEÑANZA 7/-2/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "7" ;
+    catastro:floor "-2" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_7_n2_01 .
+
+:Geometria_7_n2_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "570.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_1_n1_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "ALMACEN 1/-1/01"@es ;
+    rdfs:label "ALMACEN 1/-1/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "1" ;
+    catastro:floor "-1" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_1_n1_01 .
+
+:Geometria_1_n1_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "1.022"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_2_n1_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "ALMACEN 2/-1/01"@es ;
+    rdfs:label "ALMACEN 2/-1/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "2" ;
+    catastro:floor "-1" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_2_n1_01 .
+
+:Geometria_2_n1_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "113.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_2_n1_02
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 2/-1/02"@es ;
+    rdfs:label "ENSEÑANZA 2/-1/02"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "2" ;
+    catastro:floor "-1" ;
+    catastro:door "02" ;
+    geo:hasGeometry :Geometria_2_n1_02 .
+
+:Geometria_2_n1_02
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "529.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_3_n1_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 3/-1/01"@es ;
+    rdfs:label "ENSEÑANZA 3/-1/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "3" ;
+    catastro:floor "-1" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_3_n1_01 .
+
+:Geometria_3_n1_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "1.587"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_4_n1_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "ALMACEN 4/-1/01"@es ;
+    rdfs:label "ALMACEN 4/-1/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "4" ;
+    catastro:floor "-1" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_4_n1_01 .
+
+:Geometria_4_n1_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "110.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_4_n1_02
+    a catastro:CadastralConstruction ;
+    rdfs:label "APARCAMIENTO 4/-1/02"@es ;
+    rdfs:label "APARCAMIENTO 4/-1/02"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "4" ;
+    catastro:floor "-1" ;
+    catastro:door "02" ;
+    geo:hasGeometry :Geometria_4_n1_02 .
+
+:Geometria_4_n1_02
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "1.410"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_4_n1_03
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 4/-1/03"@es ;
+    rdfs:label "ENSEÑANZA 4/-1/03"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "4" ;
+    catastro:floor "-1" ;
+    catastro:door "03" ;
+    geo:hasGeometry :Geometria_4_n1_03 .
+
+:Geometria_4_n1_03
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "1.142"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_4_n1_04
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 4/-1/04"@es ;
+    rdfs:label "ENSEÑANZA 4/-1/04"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "4" ;
+    catastro:floor "-1" ;
+    catastro:door "04" ;
+    geo:hasGeometry :Geometria_4_n1_04 .
+
+:Geometria_4_n1_04
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "81.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_5_n1_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 5/-1/01"@es ;
+    rdfs:label "ENSEÑANZA 5/-1/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "5" ;
+    catastro:floor "-1" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_5_n1_01 .
+
+:Geometria_5_n1_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "934.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_5_n1_02
+    a catastro:CadastralConstruction ;
+    rdfs:label "SOPORT. 50% 5/-1/02"@es ;
+    rdfs:label "SOPORT. 50% 5/-1/02"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "5" ;
+    catastro:floor "-1" ;
+    catastro:door "02" ;
+    catastro:supportPercentage "50.00"^^xsd:decimal ;
+    geo:hasGeometry :Geometria_5_n1_02 .
+
+:Geometria_5_n1_02
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "22.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_6_n1_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "APARCAMIENTO 6/-1/01"@es ;
+    rdfs:label "APARCAMIENTO 6/-1/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "6" ;
+    catastro:floor "-1" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_6_n1_01 .
+
+:Geometria_6_n1_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "827.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_6_n1_02
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 6/-1/02"@es ;
+    rdfs:label "ENSEÑANZA 6/-1/02"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "6" ;
+    catastro:floor "-1" ;
+    catastro:door "02" ;
+    geo:hasGeometry :Geometria_6_n1_02 .
+
+:Geometria_6_n1_02
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "450.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_7_n1_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 7/-1/01"@es ;
+    rdfs:label "ENSEÑANZA 7/-1/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "7" ;
+    catastro:floor "-1" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_7_n1_01 .
+
+:Geometria_7_n1_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "220.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_8_n1_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 8/-1/01"@es ;
+    rdfs:label "ENSEÑANZA 8/-1/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "8" ;
+    catastro:floor "-1" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_8_n1_01 .
+
+:Geometria_8_n1_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "1.843"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_8_n1_02
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 8/-1/02"@es ;
+    rdfs:label "ENSEÑANZA 8/-1/02"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "8" ;
+    catastro:floor "-1" ;
+    catastro:door "02" ;
+    geo:hasGeometry :Geometria_8_n1_02 .
+
+:Geometria_8_n1_02
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "444.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_1_00_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 1/00/01"@es ;
+    rdfs:label "ENSEÑANZA 1/00/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "1" ;
+    catastro:floor "00" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_1_00_01 .
+
+:Geometria_1_00_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "1.351"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_1_00_02
+    a catastro:CadastralConstruction ;
+    rdfs:label "SOPORT. 50% 1/00/02"@es ;
+    rdfs:label "SOPORT. 50% 1/00/02"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "1" ;
+    catastro:floor "00" ;
+    catastro:door "02" ;
+    catastro:supportPercentage "50.00"^^xsd:decimal ;
+    geo:hasGeometry :Geometria_1_00_02 .
+
+:Geometria_1_00_02
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "42.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_2_00_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 2/00/01"@es ;
+    rdfs:label "ENSEÑANZA 2/00/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "2" ;
+    catastro:floor "00" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_2_00_01 .
+
+:Geometria_2_00_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "624.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_3_00_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 3/00/01"@es ;
+    rdfs:label "ENSEÑANZA 3/00/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "3" ;
+    catastro:floor "00" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_3_00_01 .
+
+:Geometria_3_00_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "1.684"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_4_00_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "ALMACEN 4/00/01"@es ;
+    rdfs:label "ALMACEN 4/00/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "4" ;
+    catastro:floor "00" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_4_00_01 .
+
+:Geometria_4_00_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "21.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_4_00_03
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 4/00/03"@es ;
+    rdfs:label "ENSEÑANZA 4/00/03"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "4" ;
+    catastro:floor "00" ;
+    catastro:door "03" ;
+    geo:hasGeometry :Geometria_4_00_03 .
+
+:Geometria_4_00_03
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "81.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_4_00_04
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 4/00/04"@es ;
+    rdfs:label "ENSEÑANZA 4/00/04"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "4" ;
+    catastro:floor "00" ;
+    catastro:door "04" ;
+    geo:hasGeometry :Geometria_4_00_04 .
+
+:Geometria_4_00_04
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "44.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_4_00_05
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 4/00/05"@es ;
+    rdfs:label "ENSEÑANZA 4/00/05"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "4" ;
+    catastro:floor "00" ;
+    catastro:door "05" ;
+    geo:hasGeometry :Geometria_4_00_05 .
+
+:Geometria_4_00_05
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "85.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_4_00_06
+    a catastro:CadastralConstruction ;
+    rdfs:label "SOPORT. 50% 4/00/06"@es ;
+    rdfs:label "SOPORT. 50% 4/00/06"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "4" ;
+    catastro:floor "00" ;
+    catastro:door "06" ;
+    catastro:supportPercentage "50.00"^^xsd:decimal ;
+    geo:hasGeometry :Geometria_4_00_06 .
+
+:Geometria_4_00_06
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "620.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_5_00_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 5/00/01"@es ;
+    rdfs:label "ENSEÑANZA 5/00/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "5" ;
+    catastro:floor "00" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_5_00_01 .
+
+:Geometria_5_00_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "1.148"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_5_00_02
+    a catastro:CadastralConstruction ;
+    rdfs:label "APARCAMIENTO 5/00/02"@es ;
+    rdfs:label "APARCAMIENTO 5/00/02"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "5" ;
+    catastro:floor "00" ;
+    catastro:door "02" ;
+    geo:hasGeometry :Geometria_5_00_02 .
+
+:Geometria_5_00_02
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "336.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_6_00_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 6/00/01"@es ;
+    rdfs:label "ENSEÑANZA 6/00/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "6" ;
+    catastro:floor "00" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_6_00_01 .
+
+:Geometria_6_00_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "1.277"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_6_00_02
+    a catastro:CadastralConstruction ;
+    rdfs:label "APARCAMIENTO 6/00/02"@es ;
+    rdfs:label "APARCAMIENTO 6/00/02"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "6" ;
+    catastro:floor "00" ;
+    catastro:door "02" ;
+    geo:hasGeometry :Geometria_6_00_02 .
+
+:Geometria_6_00_02
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "75.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_7_00_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "APARCAMIENTO 7/00/01"@es ;
+    rdfs:label "APARCAMIENTO 7/00/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "7" ;
+    catastro:floor "00" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_7_00_01 .
+
+:Geometria_7_00_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "751.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_7_00_02
+    a catastro:CadastralConstruction ;
+    rdfs:label "APARCAMIENTO 7/00/02"@es ;
+    rdfs:label "APARCAMIENTO 7/00/02"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "7" ;
+    catastro:floor "00" ;
+    catastro:door "02" ;
+    geo:hasGeometry :Geometria_7_00_02 .
+
+:Geometria_7_00_02
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "122.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_7_00_03
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 7/00/03"@es ;
+    rdfs:label "ENSEÑANZA 7/00/03"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "7" ;
+    catastro:floor "00" ;
+    catastro:door "03" ;
+    geo:hasGeometry :Geometria_7_00_03 .
+
+:Geometria_7_00_03
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "427.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_8_00_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "APARCAMIENTO 8/00/01"@es ;
+    rdfs:label "APARCAMIENTO 8/00/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "8" ;
+    catastro:floor "00" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_8_00_01 .
+
+:Geometria_8_00_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "1.424"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_8_00_02
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 8/00/02"@es ;
+    rdfs:label "ENSEÑANZA 8/00/02"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "8" ;
+    catastro:floor "00" ;
+    catastro:door "02" ;
+    geo:hasGeometry :Geometria_8_00_02 .
+
+:Geometria_8_00_02
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "1.843"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_8_00_03
+    a catastro:CadastralConstruction ;
+    rdfs:label "APARCAMIENTO 8/00/03"@es ;
+    rdfs:label "APARCAMIENTO 8/00/03"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "8" ;
+    catastro:floor "00" ;
+    catastro:door "03" ;
+    geo:hasGeometry :Geometria_8_00_03 .
+
+:Geometria_8_00_03
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "3.860"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_8_00_04
+    a catastro:CadastralConstruction ;
+    rdfs:label "INDUSTRIAL 8/00/04"@es ;
+    rdfs:label "INDUSTRIAL 8/00/04"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Industrial ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "8" ;
+    catastro:floor "00" ;
+    catastro:door "04" ;
+    geo:hasGeometry :Geometria_8_00_04 .
+
+:Geometria_8_00_04
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "19.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_9_00_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "ALMACEN 9/00/01"@es ;
+    rdfs:label "ALMACEN 9/00/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "9" ;
+    catastro:floor "00" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_9_00_01 .
+
+:Geometria_9_00_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "1.182"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_9_00_02
+    a catastro:CadastralConstruction ;
+    rdfs:label "APARCAMIENTO 9/00/02"@es ;
+    rdfs:label "APARCAMIENTO 9/00/02"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "9" ;
+    catastro:floor "00" ;
+    catastro:door "02" ;
+    geo:hasGeometry :Geometria_9_00_02 .
+
+:Geometria_9_00_02
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "411.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_9_00_03
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 9/00/03"@es ;
+    rdfs:label "ENSEÑANZA 9/00/03"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "9" ;
+    catastro:floor "00" ;
+    catastro:door "03" ;
+    geo:hasGeometry :Geometria_9_00_03 .
+
+:Geometria_9_00_03
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "545.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_9_00_04
+    a catastro:CadastralConstruction ;
+    rdfs:label "INDUSTRIAL 9/00/04"@es ;
+    rdfs:label "INDUSTRIAL 9/00/04"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Industrial ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "9" ;
+    catastro:floor "00" ;
+    catastro:door "04" ;
+    geo:hasGeometry :Geometria_9_00_04 .
+
+:Geometria_9_00_04
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "6.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_10_00_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "APARCAMIENTO 10/00/01"@es ;
+    rdfs:label "APARCAMIENTO 10/00/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "10" ;
+    catastro:floor "00" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_10_00_01 .
+
+:Geometria_10_00_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "748.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_10_00_02
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 10/00/02"@es ;
+    rdfs:label "ENSEÑANZA 10/00/02"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "10" ;
+    catastro:floor "00" ;
+    catastro:door "02" ;
+    geo:hasGeometry :Geometria_10_00_02 .
+
+:Geometria_10_00_02
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "1.156"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_10_00_03
+    a catastro:CadastralConstruction ;
+    rdfs:label "APARCAMIENTO 10/00/03"@es ;
+    rdfs:label "APARCAMIENTO 10/00/03"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "10" ;
+    catastro:floor "00" ;
+    catastro:door "03" ;
+    geo:hasGeometry :Geometria_10_00_03 .
+
+:Geometria_10_00_03
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "1.878"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_10_00_04
+    a catastro:CadastralConstruction ;
+    rdfs:label "APARCAMIENTO 10/00/04"@es ;
+    rdfs:label "APARCAMIENTO 10/00/04"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "10" ;
+    catastro:floor "00" ;
+    catastro:door "04" ;
+    geo:hasGeometry :Geometria_10_00_04 .
+
+:Geometria_10_00_04
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "22.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_10_00_05
+    a catastro:CadastralConstruction ;
+    rdfs:label "INDUSTRIAL 10/00/05"@es ;
+    rdfs:label "INDUSTRIAL 10/00/05"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Industrial ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "10" ;
+    catastro:floor "00" ;
+    catastro:door "05" ;
+    geo:hasGeometry :Geometria_10_00_05 .
+
+:Geometria_10_00_05
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "9.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_11_00_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "DEPORTIVO 11/00/01"@es ;
+    rdfs:label "DEPORTIVO 11/00/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Sports ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "11" ;
+    catastro:floor "00" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_11_00_01 .
+
+:Geometria_11_00_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "2.031"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_11_00_02
+    a catastro:CadastralConstruction ;
+    rdfs:label "DEPORTIVO 11/00/02"@es ;
+    rdfs:label "DEPORTIVO 11/00/02"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Sports ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "11" ;
+    catastro:floor "00" ;
+    catastro:door "02" ;
+    geo:hasGeometry :Geometria_11_00_02 .
+
+:Geometria_11_00_02
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "1.050"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_11_00_03
+    a catastro:CadastralConstruction ;
+    rdfs:label "DEPORTIVO 11/00/03"@es ;
+    rdfs:label "DEPORTIVO 11/00/03"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Sports ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "11" ;
+    catastro:floor "00" ;
+    catastro:door "03" ;
+    geo:hasGeometry :Geometria_11_00_03 .
+
+:Geometria_11_00_03
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "599.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_11_00_04
+    a catastro:CadastralConstruction ;
+    rdfs:label "DEPORTIVO 11/00/04"@es ;
+    rdfs:label "DEPORTIVO 11/00/04"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Sports ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "11" ;
+    catastro:floor "00" ;
+    catastro:door "04" ;
+    geo:hasGeometry :Geometria_11_00_04 .
+
+:Geometria_11_00_04
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "599.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_11_00_05
+    a catastro:CadastralConstruction ;
+    rdfs:label "DEPORTIVO 11/00/05"@es ;
+    rdfs:label "DEPORTIVO 11/00/05"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Sports ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "11" ;
+    catastro:floor "00" ;
+    catastro:door "05" ;
+    geo:hasGeometry :Geometria_11_00_05 .
+
+:Geometria_11_00_05
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "599.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_11_00_06
+    a catastro:CadastralConstruction ;
+    rdfs:label "DEPORTIVO 11/00/06"@es ;
+    rdfs:label "DEPORTIVO 11/00/06"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Sports ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "11" ;
+    catastro:floor "00" ;
+    catastro:door "06" ;
+    geo:hasGeometry :Geometria_11_00_06 .
+
+:Geometria_11_00_06
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "640.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_11_00_07
+    a catastro:CadastralConstruction ;
+    rdfs:label "APARCAMIENTO 11/00/07"@es ;
+    rdfs:label "APARCAMIENTO 11/00/07"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "11" ;
+    catastro:floor "00" ;
+    catastro:door "07" ;
+    geo:hasGeometry :Geometria_11_00_07 .
+
+:Geometria_11_00_07
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "806.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_12_00_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "COMERCIO 12/00/01"@es ;
+    rdfs:label "COMERCIO 12/00/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Commercial ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "12" ;
+    catastro:floor "00" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_12_00_01 .
+
+:Geometria_12_00_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "37.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_13_00_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "INDUSTRIAL 13/00/01"@es ;
+    rdfs:label "INDUSTRIAL 13/00/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Industrial ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "13" ;
+    catastro:floor "00" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_13_00_01 .
+
+:Geometria_13_00_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "5.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_13_00_02
+    a catastro:CadastralConstruction ;
+    rdfs:label "ALMACEN 13/00/02"@es ;
+    rdfs:label "ALMACEN 13/00/02"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "13" ;
+    catastro:floor "00" ;
+    catastro:door "02" ;
+    geo:hasGeometry :Geometria_13_00_02 .
+
+:Geometria_13_00_02
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "7.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_13_00_03
+    a catastro:CadastralConstruction ;
+    rdfs:label "ALMACEN 13/00/03"@es ;
+    rdfs:label "ALMACEN 13/00/03"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "13" ;
+    catastro:floor "00" ;
+    catastro:door "03" ;
+    geo:hasGeometry :Geometria_13_00_03 .
+
+:Geometria_13_00_03
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "7.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_13_00_04
+    a catastro:CadastralConstruction ;
+    rdfs:label "ALMACEN 13/00/04"@es ;
+    rdfs:label "ALMACEN 13/00/04"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "13" ;
+    catastro:floor "00" ;
+    catastro:door "04" ;
+    geo:hasGeometry :Geometria_13_00_04 .
+
+:Geometria_13_00_04
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "7.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_13_00_05
+    a catastro:CadastralConstruction ;
+    rdfs:label "ALMACEN 13/00/05"@es ;
+    rdfs:label "ALMACEN 13/00/05"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "13" ;
+    catastro:floor "00" ;
+    catastro:door "05" ;
+    geo:hasGeometry :Geometria_13_00_05 .
+
+:Geometria_13_00_05
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "7.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_13_00_06
+    a catastro:CadastralConstruction ;
+    rdfs:label "ALMACEN 13/00/06"@es ;
+    rdfs:label "ALMACEN 13/00/06"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "13" ;
+    catastro:floor "00" ;
+    catastro:door "06" ;
+    geo:hasGeometry :Geometria_13_00_06 .
+
+:Geometria_13_00_06
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "7.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_13_00_07
+    a catastro:CadastralConstruction ;
+    rdfs:label "ALMACEN 13/00/07"@es ;
+    rdfs:label "ALMACEN 13/00/07"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "13" ;
+    catastro:floor "00" ;
+    catastro:door "07" ;
+    geo:hasGeometry :Geometria_13_00_07 .
+
+:Geometria_13_00_07
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "7.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_13_00_08
+    a catastro:CadastralConstruction ;
+    rdfs:label "ALMACEN 13/00/08"@es ;
+    rdfs:label "ALMACEN 13/00/08"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "13" ;
+    catastro:floor "00" ;
+    catastro:door "08" ;
+    geo:hasGeometry :Geometria_13_00_08 .
+
+:Geometria_13_00_08
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "7.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_13_00_15
+    a catastro:CadastralConstruction ;
+    rdfs:label "ALMACEN 13/00/15"@es ;
+    rdfs:label "ALMACEN 13/00/15"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "13" ;
+    catastro:floor "00" ;
+    catastro:door "15" ;
+    geo:hasGeometry :Geometria_13_00_15 .
+
+:Geometria_13_00_15
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "5.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_13_00_16
+    a catastro:CadastralConstruction ;
+    rdfs:label "ALMACEN 13/00/16"@es ;
+    rdfs:label "ALMACEN 13/00/16"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "13" ;
+    catastro:floor "00" ;
+    catastro:door "16" ;
+    geo:hasGeometry :Geometria_13_00_16 .
+
+:Geometria_13_00_16
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "5.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_1_01_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 1/01/01"@es ;
+    rdfs:label "ENSEÑANZA 1/01/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "1" ;
+    catastro:floor "01" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_1_01_01 .
+
+:Geometria_1_01_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "1.293"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_2_01_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 2/01/01"@es ;
+    rdfs:label "ENSEÑANZA 2/01/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "2" ;
+    catastro:floor "01" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_2_01_01 .
+
+:Geometria_2_01_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "635.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_3_01_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 3/01/01"@es ;
+    rdfs:label "ENSEÑANZA 3/01/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "3" ;
+    catastro:floor "01" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_3_01_01 .
+
+:Geometria_3_01_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "1.587"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_4_01_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 4/01/01"@es ;
+    rdfs:label "ENSEÑANZA 4/01/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "4" ;
+    catastro:floor "01" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_4_01_01 .
+
+:Geometria_4_01_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "1.885"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_5_01_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 5/01/01"@es ;
+    rdfs:label "ENSEÑANZA 5/01/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "5" ;
+    catastro:floor "01" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_5_01_01 .
+
+:Geometria_5_01_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "1.065"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_6_01_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 6/01/01"@es ;
+    rdfs:label "ENSEÑANZA 6/01/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "6" ;
+    catastro:floor "01" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_6_01_01 .
+
+:Geometria_6_01_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "1.206"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_7_01_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 7/01/01"@es ;
+    rdfs:label "ENSEÑANZA 7/01/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "7" ;
+    catastro:floor "01" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_7_01_01 .
+
+:Geometria_7_01_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "328.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_8_01_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 8/01/01"@es ;
+    rdfs:label "ENSEÑANZA 8/01/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "8" ;
+    catastro:floor "01" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_8_01_01 .
+
+:Geometria_8_01_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "1.843"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_10_01_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 10/01/01"@es ;
+    rdfs:label "ENSEÑANZA 10/01/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "10" ;
+    catastro:floor "01" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_10_01_01 .
+
+:Geometria_10_01_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "1.246"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_10_01_02
+    a catastro:CadastralConstruction ;
+    rdfs:label "SOPORT. 50% 10/01/02"@es ;
+    rdfs:label "SOPORT. 50% 10/01/02"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "10" ;
+    catastro:floor "01" ;
+    catastro:door "02" ;
+    catastro:supportPercentage "50.00"^^xsd:decimal ;
+    geo:hasGeometry :Geometria_10_01_02 .
+
+:Geometria_10_01_02
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "102.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_1_02_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 1/02/01"@es ;
+    rdfs:label "ENSEÑANZA 1/02/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "1" ;
+    catastro:floor "02" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_1_02_01 .
+
+:Geometria_1_02_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "854.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_2_02_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 2/02/01"@es ;
+    rdfs:label "ENSEÑANZA 2/02/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "2" ;
+    catastro:floor "02" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_2_02_01 .
+
+:Geometria_2_02_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "635.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_4_02_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 4/02/01"@es ;
+    rdfs:label "ENSEÑANZA 4/02/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "4" ;
+    catastro:floor "02" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_4_02_01 .
+
+:Geometria_4_02_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "1.885"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_7_02_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 7/02/01"@es ;
+    rdfs:label "ENSEÑANZA 7/02/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "7" ;
+    catastro:floor "02" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_7_02_01 .
+
+:Geometria_7_02_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "178.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_8_02_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 8/02/01"@es ;
+    rdfs:label "ENSEÑANZA 8/02/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "8" ;
+    catastro:floor "02" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_8_02_01 .
+
+:Geometria_8_02_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "1.843"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_10_02_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 10/02/01"@es ;
+    rdfs:label "ENSEÑANZA 10/02/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "10" ;
+    catastro:floor "02" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_10_02_01 .
+
+:Geometria_10_02_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "1.451"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_2_03_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "ALMACEN 2/03/01"@es ;
+    rdfs:label "ALMACEN 2/03/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "2" ;
+    catastro:floor "03" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_2_03_01 .
+
+:Geometria_2_03_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "66.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_4_03_01
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 4/03/01"@es ;
+    rdfs:label "ENSEÑANZA 4/03/01"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "4" ;
+    catastro:floor "03" ;
+    catastro:door "01" ;
+    geo:hasGeometry :Geometria_4_03_01 .
+
+:Geometria_4_03_01
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "85.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_4_03_02
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 4/03/02"@es ;
+    rdfs:label "ENSEÑANZA 4/03/02"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "4" ;
+    catastro:floor "03" ;
+    catastro:door "02" ;
+    geo:hasGeometry :Geometria_4_03_02 .
+
+:Geometria_4_03_02
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "81.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_4_03_03
+    a catastro:CadastralConstruction ;
+    rdfs:label "ENSEÑANZA 4/03/03"@es ;
+    rdfs:label "ENSEÑANZA 4/03/03"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Educational ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "4" ;
+    catastro:floor "03" ;
+    catastro:door "03" ;
+    geo:hasGeometry :Geometria_4_03_03 .
+
+:Geometria_4_03_03
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "81.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_1_00_03
+    a catastro:CadastralConstruction ;
+    rdfs:label "APARCAMIENTO 1/00/03"@es ;
+    rdfs:label "APARCAMIENTO 1/00/03"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "1" ;
+    catastro:floor "00" ;
+    catastro:door "03" ;
+    geo:hasGeometry :Geometria_1_00_03 .
+
+:Geometria_1_00_03
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "2.489"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_1_00_04
+    a catastro:CadastralConstruction ;
+    rdfs:label "INDUSTRIAL 1/00/04"@es ;
+    rdfs:label "INDUSTRIAL 1/00/04"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:Industrial ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "1" ;
+    catastro:floor "00" ;
+    catastro:door "04" ;
+    geo:hasGeometry :Geometria_1_00_04 .
+
+:Geometria_1_00_04
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "26.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_3_00_02
+    a catastro:CadastralConstruction ;
+    rdfs:label "APARCAMIENTO 3/00/02"@es ;
+    rdfs:label "APARCAMIENTO 3/00/02"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "3" ;
+    catastro:floor "00" ;
+    catastro:door "02" ;
+    geo:hasGeometry :Geometria_3_00_02 .
+
+:Geometria_3_00_02
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "274.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_3_00_03
+    a catastro:CadastralConstruction ;
+    rdfs:label "APARCAMIENTO 3/00/03"@es ;
+    rdfs:label "APARCAMIENTO 3/00/03"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "3" ;
+    catastro:floor "00" ;
+    catastro:door "03" ;
+    geo:hasGeometry :Geometria_3_00_03 .
+
+:Geometria_3_00_03
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "769.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
+
+:Construccion_3_00_04
+    a catastro:CadastralConstruction ;
+    rdfs:label "APARCAMIENTO 3/00/04"@es ;
+    rdfs:label "APARCAMIENTO 3/00/04"@en ;
+    catastro:constructionYear "2012"^^xsd:gYear ;
+    catastro:hasUse edintkos-uso:StorageParking ;
+    catastro:onCadastralProperty :Inmueble_8942103VK2793S0001UO ;
+    catastro:staircase "3" ;
+    catastro:floor "00" ;
+    catastro:door "04" ;
+    geo:hasGeometry :Geometria_3_00_04 .
+
+:Geometria_3_00_04
+    a geo:Geometry ;
+    geo:hasArea [
+         a geo:SpatialMeasure ;
+         geo:measureAmount "453.000"^^xsd:double ;
+         qudt:unit qudtunit:M2
+    ] .
