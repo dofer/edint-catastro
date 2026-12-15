@@ -784,6 +784,7 @@
                 <owl:onClass rdf:resource="https://edint.es/def/catastro#CadastralProperty"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="https://edint.es/def/catastro#CadastralParcel"/>
         <rdfs:comment xml:lang="en">Building or construction registered on a cadastral property. Includes data on area, use, construction characteristics, and renovations. A cadastral construction is located on exactly one cadastral property.</rdfs:comment>
         <rdfs:comment xml:lang="es">Edificio o construcción registrada sobre un inmueble catastral. Incluye datos de superficie, uso, características constructivas y reformas. Una construcción catastral está ubicada sobre un único inmueble catastral.</rdfs:comment>
         <rdfs:label xml:lang="en">Cadastral Construction</rdfs:label>
