@@ -1,0 +1,22 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"mentor.shacl.validation": {
+			"profiles": {
+				"ejemplos-ttl": {
+					"name": "ejemplos.ttl",
+					"shapes": [
+						"workspace:///shapes/shapes.ttl"
+					],
+					"includeFiles": [
+						"python/owl/ejemplos.ttl"
+					]
+				}
+			}
+		}
+	}
+}
