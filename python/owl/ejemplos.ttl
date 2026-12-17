@@ -9,6 +9,7 @@
 :construccion1 a owl:NamedIndividual ;
     :onCadastralProperty :propiedad1 .
 
-:construccion2 a owl:NamedIndividual , :CadastralConstruction, :CadastralParcel .
+#:construccion2 a owl:NamedIndividual , :CadastralConstruction, :CadastralParcel .
+:construccion2 a owl:NamedIndividual , :CadastralConstruction.
 
 :propiedad1 a owl:NamedIndividual , :CadastralProperty .
