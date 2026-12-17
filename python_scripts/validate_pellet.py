@@ -44,7 +44,7 @@ def razonar_ttl_con_owlready2(tbox: str, abox: str) -> Graph:
      except OwlReadyInconsistentOntologyError as e:
         print("\n=== EXPLICACIÓN DE LA INCONSISTENCIA (PELLET EXPLAIN) ===")
         print(e)
-        raise
+        raise e
     # 3. Volcar el grafo ya razonado de vuelta a rdflib
     grafo_inferido = mundo.as_rdflib_graph()
     return g_entrada, grafo_inferido
@@ -54,20 +54,21 @@ if __name__ == "__main__":
     ROOT_DIR = Path(__file__).resolve().parent.parent
 
     tbox = ROOT_DIR / "ontology" / "ontology.owl"
-    abox = ROOT_DIR / "python" / "owl" / "ejemplos.ttl"
+    abox = ROOT_DIR / "python_scripts" / "owl" / "ejemplos.ttl"
     
     g_original, g_inferido = razonar_ttl_con_owlready2(tbox, abox)
+    print('Ontología válida')
     # Diferencia de grafos en rdflib: deja solo las tripletas deducidas por el razonador
-    g_solo_nuevas = g_inferido - g_original
-    for prefijo, namespace in g_original.namespaces():
-        g_solo_nuevas.bind(prefijo, namespace)
+    #g_solo_nuevas = g_inferido - g_original
+    #for prefijo, namespace in g_original.namespaces():
+    #    g_solo_nuevas.bind(prefijo, namespace)
 
-    print(f"Tripletas originales: {len(g_original)}")
-    print(f"Tripletas totales tras razonar: {len(g_inferido)}")
-    print(f"Tripletas nuevas inferidas: {len(g_solo_nuevas)}\n")
+    #print(f"Tripletas originales: {len(g_original)}")
+    #print(f"Tripletas totales tras razonar: {len(g_inferido)}")
+    #print(f"Tripletas nuevas inferidas: {len(g_solo_nuevas)}\n")
 
-    print("=== 1. SOLO TRIPLETAS NUEVAS INFERIDAS (Turtle) ===")
-    print(g_solo_nuevas.serialize(format="turtle"))
+    #print("=== 1. SOLO TRIPLETAS NUEVAS INFERIDAS (Turtle) ===")
+    #print(g_solo_nuevas.serialize(format="turtle"))
 
-    print("=== 2. GRAFO COMPLETO INFERIDO (Turtle) ===")
-    print(g_inferido.serialize(format="turtle"))
+    #print("=== 2. GRAFO COMPLETO INFERIDO (Turtle) ===")
+    #print(g_inferido.serialize(format="turtle"))

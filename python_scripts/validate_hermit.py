@@ -5,7 +5,7 @@ from owlready2 import *
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 tbox_path = BASE_DIR / "ontology" / "ontology.owl"
-abox_path = BASE_DIR / "ejemplos.ttl"
+abox_path = BASE_DIR / "python_scripts" / "owl" / "ejemplos.ttl"
 
 # 1. Bloquear SOLO las URIs externas que no vamos a cargar manualmente
 for uri_externa in [
